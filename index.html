@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Зал">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0E0F12">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Зал</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("tima-gym-theme")||"auto";var d=t==="auto"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):t;document.documentElement.setAttribute("data-theme",d);}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<style>
+  :root,[data-theme="dark"]{
+    --bg:#0E0F12; --card:#191B20; --card2:#24272E; --stroke:rgba(255,255,255,.06);
+    --text:#F4F4F5; --text2:#C8CAD0; --muted:#8C9099;
+    --accent:#FF6B2C; --accent-ink:#1C0A02; --accent-text:#FF7E45; --accent-soft:rgba(255,107,44,.14);
+    --ok:#3DDC97; --warn:#FFB020; --danger:#FF5A5A;
+    --body:#33363E; --shadow:none; color-scheme:dark;
+    --stage:#14161A; --floor2:#1E2126; --mach:#5A606A; --mach2:#2B2E35; --pad:#6E5B4E; --fig:#ECEDEF;
+  }
+  [data-theme="light"]{
+    --bg:#F4F3F1; --card:#FFFFFF; --card2:#F1EFEC; --stroke:rgba(30,20,10,.07);
+    --text:#1B1B1D; --text2:#3B3C41; --muted:#7B7D85;
+    --accent:#FF6B2C; --accent-ink:#1C0A02; --accent-text:#D2460B; --accent-soft:rgba(255,107,44,.12);
+    --ok:#119A62; --warn:#C27A00; --danger:#D63B3B;
+    --body:#DDD9D3; --shadow:0 2px 12px rgba(40,30,20,.06); color-scheme:light;
+    --stage:#F7F5F2; --floor2:#E9E5DF; --mach:#A9A49C; --mach2:#E1DDD6; --pad:#CDB7A3; --fig:#2A2B30;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-height:100vh}
+  .wrap{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 150px}
+  button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+  button:active{transform:scale(.97)}
+  input{font-family:inherit}
+  a{color:inherit}
+  .card{background:var(--card);border:1px solid var(--stroke);border-radius:20px;box-shadow:var(--shadow)}
+  .muted{color:var(--muted)}
+
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+  .hello{color:var(--muted);font-size:14px;font-weight:600}
+  .tools{display:flex;gap:8px}
+  .icbtn{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--stroke);display:grid;place-items:center;font-size:16px;font-weight:800}
+  h1{font-size:30px;line-height:1.1;margin:6px 0 4px;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:18px;margin:22px 0 10px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 16px;line-height:1.4}
+  .week{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-text);background:var(--accent-soft);padding:5px 10px;border-radius:999px;margin-bottom:14px}
+
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .strip .card{padding:12px;border-radius:16px}
+  .strip b{display:block;font-size:22px;font-weight:800}
+  .strip span{font-size:12px;color:var(--muted)}
+
+  .rec{padding:16px;display:flex;gap:14px;align-items:center;background:var(--accent);color:var(--accent-ink);border:0;border-radius:22px;width:100%;text-align:left;margin-bottom:6px}
+  .rec .em{width:48px;height:48px;border-radius:14px;background:rgba(0,0,0,.12);display:grid;place-items:center;font-size:24px;flex:none}
+  .rec small{display:block;font-size:12px;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
+  .rec b{display:block;font-size:19px;font-weight:800;margin:2px 0}
+  .rec span{font-size:13px;font-weight:600;opacity:.85}
+  .rec .go{margin-left:auto;font-size:22px;font-weight:800}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .wcard{padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:150px;position:relative}
+  .wcard .em{font-size:24px}
+  .wcard b{font-size:16px;font-weight:800}
+  .wcard p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.35}
+  .wcard .meta{margin-top:auto;font-size:12px;font-weight:700;color:var(--accent-text)}
+  .wcard .ago{font-size:11.5px;color:var(--muted);font-weight:600}
+  .wcard.warn::after{content:"вчера";position:absolute;top:12px;right:12px;font-size:10.5px;font-weight:800;color:var(--warn);background:rgba(255,176,32,.14);padding:3px 7px;border-radius:999px}
+  .wide{grid-column:1/-1;min-height:auto;flex-direction:row;align-items:center;gap:12px}
+  .wide .txt{display:flex;flex-direction:column;gap:3px}
+
+  /* workout */
+  .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--muted);margin-bottom:6px}
+  .hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;margin-bottom:10px}
+  .hero-k{font-size:12px;font-weight:800;color:var(--accent-text);letter-spacing:.08em;text-transform:uppercase}
+  .hero-t{font-size:19px;font-weight:800;margin-top:3px}
+  .hero-s{font-size:13px;color:var(--muted);margin-top:3px}
+  .ring{width:64px;height:64px;flex:none;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:6}
+  .ring .bg{stroke:var(--card2)} .ring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .4s}
+  .ring text{transform:rotate(90deg);transform-origin:32px 32px;font-size:14px;font-weight:800;fill:var(--text);font-family:inherit}
+  .note{display:flex;gap:10px;padding:12px 14px;border-radius:16px;background:var(--accent-soft);color:var(--text2);font-size:13.5px;line-height:1.45;margin-bottom:10px}
+  .info{display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px}
+  .info .ic{width:38px;height:38px;border-radius:12px;background:var(--card2);display:grid;place-items:center;flex:none;font-size:18px}
+  .info b{display:block;font-size:15px}
+  .info span{font-size:13px;color:var(--muted);line-height:1.4}
+
+  .ex{padding:16px;margin-bottom:10px;transition:border-color .2s}
+  .ex.done{border-color:var(--accent)}
+  .ex-head{display:flex;gap:12px;align-items:flex-start}
+  .ex-mini{width:46px;height:56px;flex:none;border-radius:12px;background:var(--card2);display:grid;place-items:center;overflow:hidden}
+  .ex-mini svg{width:42px;height:52px}
+  .ex-main{flex:1;min-width:0}
+  .ex-num{font-size:12px;font-weight:700;color:var(--muted)}
+  .ex-name{font-size:17px;font-weight:800;line-height:1.25;margin:1px 0 6px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--card2);color:var(--text2)}
+  .chip.a{background:var(--accent-soft);color:var(--accent-text)}
+  .how{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:11px;border-radius:14px;background:var(--card2);font-weight:800;font-size:14px}
+  .how i{font-style:normal;color:var(--accent-text)}
+  .badge{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;background:rgba(61,220,151,.13);color:var(--ok);padding:6px 10px;border-radius:10px}
+  .start{margin-top:10px;font-size:12.5px;color:var(--text2);background:var(--card2);padding:6px 10px;border-radius:10px;display:inline-block}
+  .start b{color:var(--text)}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
+  .weight{display:flex;align-items:center;background:var(--card2);border-radius:14px;overflow:hidden}
+  .weight button{width:40px;height:44px;font-size:20px;font-weight:600;color:var(--muted)}
+  .weight input{width:54px;height:44px;background:none;border:0;color:var(--text);text-align:center;font-size:17px;font-weight:800;outline:none;-moz-appearance:textfield}
+  .weight input::-webkit-outer-spin-button,.weight input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .weight small{color:var(--muted);font-size:12px;padding-right:8px}
+  .nokg{color:var(--muted);font-size:13px;font-weight:700}
+  .last{width:100%;font-size:12px;color:var(--muted)}
+  .sets{display:flex;gap:8px}
+  .set{width:44px;height:44px;border-radius:50%;border:2px solid var(--card2);font-weight:800;font-size:15px;color:var(--muted);transition:all .15s}
+  .set.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .pill{font-size:13px;font-weight:700;color:var(--text2);padding:8px 12px;border-radius:999px;background:var(--card2)}
+  .pill.on{background:var(--accent);color:var(--accent-ink)}
+  .finish{width:100%;padding:17px;border-radius:18px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:16px;margin:6px 0 10px}
+
+  /* animations */
+  .an-floor{fill:var(--floor2)} .an-mach2{fill:var(--mach2)} .an-mach{stroke:var(--mach)} .an-pad{stroke:var(--pad);fill:var(--pad)}
+  .an-cable{stroke:var(--muted)} .an-plate{fill:var(--accent)} .an-plate2{fill:var(--accent);opacity:.55} .an-plateline{stroke:var(--accent)}
+  .an-bar{stroke:var(--text2)} .an-body{stroke:var(--fig)} .an-body-head{fill:var(--fig)} .an-hot{stroke:var(--accent)}
+  .an-ghost{stroke:var(--fig);opacity:.13} .an-ghost-head{fill:var(--fig);opacity:.13}
+  .an-arrow,.an-arrow-head{stroke:var(--accent-text)} .an-label{font-size:9.5px;font-weight:700;fill:var(--muted);font-family:Manrope,sans-serif}
+  .anim-svg{width:100%;height:100%;display:block}
+  .stage{background:var(--stage);border-radius:18px;margin:12px 0 0;aspect-ratio:200/150;overflow:hidden}
+  .cap{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 4px;font-size:14px;font-weight:800;color:var(--muted);min-height:22px;transition:color .2s}
+  .cap.up{color:var(--accent-text)}
+  .cap::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .ex-thumb{width:84px;height:84px;flex:none;border-radius:12px;background:var(--stage);overflow:hidden}
+  /* muscle map */
+  .mb{fill:var(--body)} .mp{fill:var(--accent)} .ms{fill:var(--accent);opacity:.42}
+  .sep{stroke:var(--card);stroke-width:1.4;fill:none}
+  .sheet .sep{stroke:var(--card2)}
+  .map{background:var(--card2);border-radius:18px;padding:12px 8px 6px;margin:12px 0}
+  .map svg{width:100%;height:auto;display:block}
+  .map text{font-size:9px;font-weight:700;fill:var(--muted);font-family:inherit}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--text2);margin:0 0 12px;font-weight:600}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--accent)}
+  .legend i.s{opacity:.42}
+  .steps2{margin:0 0 12px}
+  .step2{display:flex;gap:12px;margin-bottom:12px}
+  .step2 .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:13px}
+  .step2 b{display:block;font-size:14px;margin-bottom:2px}
+  .step2 p{margin:0;font-size:14px;line-height:1.45;color:var(--text2)}
+  .box{border-radius:16px;padding:12px 14px;margin-bottom:10px}
+  .box h4{margin:0 0 6px;font-size:14px}
+  .box ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--text2)}
+  .box.good{background:rgba(61,220,151,.10)} .box.good h4{color:var(--ok)}
+  .box.bad{background:rgba(255,90,90,.10)} .box.bad h4{color:var(--danger)}
+
+  /* timer */
+  .timer{position:fixed;left:50%;transform:translateX(-50%) translateY(260px);visibility:hidden;bottom:86px;width:calc(100% - 32px);max-width:448px;background:var(--card2);border:1px solid var(--stroke);border-radius:20px;padding:12px 14px;display:flex;align-items:center;gap:12px;transition:transform .3s cubic-bezier(.2,.9,.3,1.2);z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .timer.show{transform:translateX(-50%) translateY(0);visibility:visible}
+  .timer .t{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;min-width:74px}
+  .timer .lbl{flex:1;font-size:13px;font-weight:600;color:var(--muted)}
+  .timer button{background:var(--card);border-radius:999px;padding:9px 13px;font-weight:800;font-size:13px}
+  .timer.over{background:var(--accent);color:var(--accent-ink)} .timer.over .lbl{color:var(--accent-ink)}
+
+  nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--card);border-top:1px solid var(--stroke);padding-bottom:env(safe-area-inset-bottom)}
+  nav .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+  nav button{padding:9px 0 12px;font-size:12px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px}
+  nav svg{width:52px;height:30px;padding:3px 14px;border-radius:999px;transition:background .2s}
+  nav button.on{color:var(--accent-text)} nav button.on svg{background:var(--accent-soft)}
+
+  .view{display:none}.view.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .stat{padding:14px 16px}
+  .stat b{font-size:28px;font-weight:800;display:block}
+  .stat span{color:var(--muted);font-size:13px}
+  .cal{padding:14px;margin-bottom:12px}
+  .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .cal-head b{font-size:16px;text-transform:capitalize}
+  .cal-head button{width:34px;height:34px;border-radius:50%;background:var(--card2);font-weight:800;font-size:16px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .cal-grid .dn{font-size:11px;color:var(--muted);font-weight:700;padding-bottom:4px}
+  .cal-grid .d{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--text2)}
+  .cal-grid .d.today{box-shadow:inset 0 0 0 1.5px var(--muted)}
+  .cal-grid .d.hit{background:var(--accent);color:var(--accent-ink);font-weight:800}
+  .cal-grid .d small{font-size:9px;font-weight:800;line-height:1;margin-top:1px}
+  .cal-grid .d.future{opacity:.35}
+  .cal-foot{margin-top:10px;font-size:12px;color:var(--muted);font-weight:600}
+  .recrow{padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:14px;border-radius:14px}
+  .recrow b{color:var(--accent-text)}
+  .hist{padding:14px 16px;margin-bottom:10px}
+  .hist-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .hist-top b{font-size:15px}
+  .hist-top .w{background:var(--card2);border-radius:999px;padding:4px 10px;font-weight:700;font-size:12px}
+  .hist ul{margin:8px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13px;line-height:1.6}
+  .hist .del{font-size:12px;color:var(--muted);margin-top:6px;padding:4px 0}
+  .hist .del.arm{color:var(--danger);font-weight:700}
+  .empty{color:var(--muted);text-align:center;padding:26px 10px;font-size:14px;line-height:1.5}
+
+  .rule{padding:14px 16px;margin-bottom:10px}
+  .rule h3{margin:0 0 6px;font-size:16px}
+  .rule p,.rule li{color:var(--text2);font-size:14px;line-height:1.5;margin:0}
+  .rule ul,.rule ol{margin:0;padding-left:18px}
+  .rule li+li{margin-top:4px}
+  .seg{display:flex;gap:4px;margin-top:10px;background:var(--card2);padding:4px;border-radius:14px}
+  .seg button{flex:1;padding:9px 0;border-radius:11px;font-weight:700;font-size:13.5px;color:var(--muted)}
+  .seg button.on{background:var(--accent);color:var(--accent-ink)}
+  .twob{display:flex;gap:8px;margin-top:10px}
+  .twob button{flex:1;padding:12px;border-radius:14px;background:var(--card2);font-weight:800;font-size:14px}
+
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:10px}
+  .modal.show{display:flex;animation:fade .2s ease}
+  .sheet{background:var(--card);border-radius:24px;padding:20px;width:100%;max-width:460px;max-height:92vh;overflow:auto;margin-bottom:env(safe-area-inset-bottom)}
+  .sheet h3{margin:0 0 6px;font-size:21px}
+  .sheet > p{color:var(--muted);margin:0 0 14px;font-size:14px;line-height:1.5}
+  .btns{display:grid;gap:8px}
+  .ghost{padding:14px;border-radius:16px;background:var(--card2);font-weight:800;text-align:center;text-decoration:none;display:block;font-size:15px}
+  .steps{margin:0 0 16px;padding:0;list-style:none;counter-reset:s}
+  .steps li{display:flex;gap:12px;margin-bottom:12px;font-size:14px;line-height:1.45;color:var(--text2);counter-increment:s}
+  .steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;display:grid;place-items:center;font-size:13px}
+  .steps b{color:var(--text)}
+  .toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-120px);visibility:hidden;background:var(--text);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .3s cubic-bezier(.2,.9,.3,1.2);z-index:40;white-space:nowrap}
+  .toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+nav .in{grid-template-columns:repeat(4,1fr)}
+.panel{padding:16px;margin:12px 0;line-height:1.55;font-size:15px}
+.panel label{display:block;margin:10px 0}
+.panel input,.view select{display:block;background:var(--card2);color:var(--text);border:1px solid var(--stroke);border-radius:14px;padding:12px;font:inherit;width:100%;font-size:16px;min-height:48px}
+.current{color:var(--accent-text);font-weight:800}
+.track{height:8px;background:var(--card2);border-radius:8px;overflow:hidden;margin-bottom:16px}
+#meter{height:100%;background:var(--accent)}
+summary,#preview button,#check{display:block;cursor:pointer;padding:13px 0;text-align:left;color:var(--accent-text);font-weight:700;min-height:46px}
+#preview button{width:100%;border-bottom:1px solid var(--stroke)}
+.pill,.how,.weight button{min-height:44px}
+#overview{font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ТРЕНИРОВКИ: меню -->
+  <section class="view on" id="v-menu">
+    <div class="top">
+      <div class="hello">ЗАЛ   /   84 ДНЯ</div>
+      <div class="tools"><button class="icbtn" id="themeBtn" aria-label="Тема">🌙</button><button class="icbtn" id="openGuide" aria-label="Как пользоваться">?</button></div>
+    </div>
+    <h1 id="day"></h1>
+    <div class="week" id="weekLbl"></div>
+    <div class="track"><div id="meter"></div></div><div class="strip">
+      <div class="card"><b id="mWeek">0</b><span>на этой неделе</span></div>
+      <div class="card"><b id="mStreak">0</b><span id="mStreakL">недель подряд</span></div>
+      <div class="card"><b id="mTotal">0</b><span>всего</span></div>
+    </div>
+    <div id="draftBar"></div>
+    <button class="rec" id="recBtn"></button>
+    <p class="sub" id="recWhy" style="margin:4px 2px 0"></p>
+    <button id="check"></button>
+<details class="card panel"><summary>План и техника упражнений ＋</summary><p>Первые 3 упражнения / остальные 4. Отдых указан в секундах.</p><div id="overview"></div><div id="preview"></div></details>
+<details class="card panel"><summary>Старое меню по мышцам ＋</summary><p>Отдельные занятия вне курса. Не добавляй их к плану.</p>
+    <div class="grid" id="menuMain"></div>
+    <h2>Дополнительно</h2>
+    <div class="grid" id="menuExtra"></div></details>
+  </section>
+
+  <!-- ТРЕНИРОВКА -->
+  <section class="view" id="v-work">
+    <button class="back" id="backMenu">‹ Все тренировки</button>
+    <h1 id="wTitle"></h1>
+    <p class="sub" id="wDesc"></p>
+    <div class="card hero">
+      <div>
+        <div class="hero-k">Сегодня</div>
+        <div class="hero-t" id="heroT"></div>
+        <div class="hero-s" id="heroS"></div>
+      </div>
+      <svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" class="bg"/><circle cx="32" cy="32" r="27" class="fg" id="ringFg"/><text x="32" y="37" text-anchor="middle" id="ringTxt">0%</text></svg>
+    </div>
+    <div class="note"><span>💬</span><span id="tipTxt"></span></div>
+    <div class="card info" id="warmCard"><div class="ic">🔥</div><div><b>Разминка 7 минут</b><span>5 минут дорожка или велик, потом покрути суставами. Попроси тренера проверить настройки. Сделай лёгкие пробные повторы без отметки. Выдыхай на усилии, без рывков.</span></div></div>
+    <div id="list"></div>
+    <div class="card info"><div class="ic">🧘</div><div><b>Заминка 5 минут</b><span id="cooldown"></span></div></div>
+    <button class="finish" id="finish">Завершить тренировку</button>
+    <div class="card info" id="poolCard"><div class="ic">🏊</div><div><b>Потом бассейн</b><span>Плавай спокойно до 20–40 минут, если остались силы. Устал — пропусти бассейн.</span></div></div>
+  </section>
+
+  <!-- ИСТОРИЯ -->
+  <section class="view" id="v-progress">
+<h1>Прогресс</h1>
+<form class="card panel" id="survey">
+<h3 id="surveyTitle"></h3>
+<label>Вес утром, кг<input id="bodyKg" name="bodyKg" type="number" step=".1" inputmode="decimal" min="1" required></label>
+<label>Сон в среднем, ч<input id="sleepHours" name="sleepHours" type="number" step=".1" inputmode="decimal" min="0" max="24" required></label>
+<label>Самочувствие<select id="mood" name="mood" required><option value="">Выбери</option><option>Отлично</option><option>Нормально</option><option>Устал</option><option>Плохо</option></select></label>
+<label>Обхват руки, см · раз в месяц<input type="number" id="armCm" name="armCm" min="1" step=".1" inputmode="decimal"></label>
+<p class="sub">Измеряй одну и ту же расслабленную руку до зала. Фото по желанию раз в месяц, храни у себя. Повторное сохранение обновит эту неделю.</p>
+<button class="finish">Сохранить</button></form>
+<div id="metrics"></div><h2>Рабочие веса</h2><select id="lift" aria-label="Упражнение"></select><div id="liftPlot"></div>
+<h2>Достижения курса</h2><div class="card panel" id="awards"></div><div style="white-space:pre-line" id="log"></div>
+</section>
+<section class="view" id="v-hist">
+    <div class="top"><div class="hello">Твой прогресс</div></div>
+    <h1>История</h1>
+    <p class="sub">Каждая завершённая тренировка сохраняется здесь</p>
+    <div class="stats">
+      <div class="card stat"><b id="sWeek">0</b><span>на этой неделе</span></div>
+      <div class="card stat"><b id="sStreak">0</b><span id="sStreakL">недель подряд</span></div>
+      <div class="card stat"><b id="sMonth">0</b><span>в этом месяце</span></div>
+      <div class="card stat"><b id="sTotal">0</b><span>тренировок всего</span></div>
+    </div>
+    <div class="card cal">
+      <div class="cal-head"><button id="calPrev">‹</button><b id="calTitle"></b><button id="calNext">›</button></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-foot" id="calFoot"></div>
+    </div>
+    <h2>🏆 Рекорды по весу</h2>
+    <div id="records"></div>
+    <h2>📅 Тренировки</h2>
+    <div id="histList"></div>
+  </section>
+
+  <!-- ПРАВИЛА -->
+  <section class="view" id="v-rules">
+    <div class="top"><div class="hello">Коротко и по делу</div></div>
+    <h1>Правила</h1>
+    <p class="sub">Прочитай один раз, потом заглядывай по необходимости</p>
+
+    <div class="card rule"><h3>📅 Как выбирать тренировку</h3>
+      <ul>
+        <li>Ходи 2–3 раза в неделю. Между походами минимум день отдыха.</li>
+        <li>Чередуй А и Б. Держи минимум 48 часов и целый свободный день между занятиями. После перерыва больше недели начни с одного лёгкого подхода и обсуди возврат с тренером.</li>
+<li>Недели 4, 8, 12 — разгрузка. Третья тренировка необязательна. Не тренируйся через боль.Каждую неделю обновляем программу вместе: новые тренажёры и упражнения.</li>
+      </ul></div>
+
+    <div class="card rule"><h3>🔢 Что значит «3 × 10–12»</h3>
+      <p>3 подхода по 10–12 повторений. Повторение — одно движение туда-обратно. Подход — 10–12 повторений подряд, потом отдых.</p></div>
+
+    <div class="card rule"><h3>🏋️ Какой вес брать</h3>
+      <ul>
+        <li>Последние 2–3 повтора тяжёлые, но техника не ломается.</li>
+        <li>Сначала прибавляй один повтор. «Легко» отмечай только за верхнюю границу во всех подходах с запасом 3 повтора. Дважды подряд с тем же весом в одном этапе → с тренером добавь до 10%, максимум 2 кг. Вернись к нижней границе. При добавлении подхода вес оставь прежним.</li>
+        <li>Не можешь сделать 8 раз или раскачиваешься → возьми легче.</li>
+        <li>Не проверяй максимум на 1 раз и не бросай вес.</li>
+      </ul></div>
+
+    <div class="card rule"><h3>⏱ Отдых между подходами</h3>
+      <p>Нажал кружок подхода — запускается таймер. В курсе автоматически 120 с для первых трёх и 90 с для остальных. Для старого меню выбери время:</p>
+      <div class="seg" id="restSeg"><button data-s="60">1 мин</button><button data-s="90">1,5 мин</button><button data-s="120">2 мин</button></div></div>
+
+    <div class="card rule"><h3>🍗 Еда и сон</h3>
+      <ul>
+        <li>Белок в каждый приём пищи: мясо, курица, рыба, яйца, творог.</li>
+        <li>Перекус за 1–1,5 часа до зала, после зала нормально поешь.</li>
+        <li>Сон 8–10 часов: мышцы растут во время отдыха.</li>
+        <li>Возьми в зал воду.</li>
+      </ul></div>
+
+    <div class="card rule"><h3>🛑 Если что-то болит</h3>
+      <p>Лёгкая ломота — прогулка и отдых. Резкая или суставная боль, головокружение — остановись, скажи тренеру и родителям. Боль в груди, обморок, сильная одышка, тёмная моча с сильной мышечной болью — срочная медицинская помощь.</p></div>
+
+    <div class="card rule"><h3>🎨 Тема</h3>
+      <div class="seg" id="themeSeg"><button data-t="auto">Авто</button><button data-t="light">☀️ Светлая</button><button data-t="dark">🌙 Тёмная</button></div></div>
+
+    <div class="card rule"><h3>💾 Резервная копия</h3>
+      <p>Все данные хранятся только в телефоне. Раз в пару недель сохраняй копию в «Файлы» или себе в Telegram.</p>
+      <div class="twob"><button id="backupBtn">💾 Сохранить копию</button><button id="restoreBtn">📂 Восстановить</button></div>
+      <input type="file" id="restoreFile" accept=".json,application/json" style="display:none"></div>
+  </section>
+</div>
+
+<div class="timer" id="timer">
+  <div class="t" id="tVal">1:30</div>
+  <div class="lbl" id="tLbl">Отдых</div>
+  <button id="tPlus">+30</button>
+  <button id="tStop">✕</button>
+</div>
+
+<nav><div class="in">
+  <button class="on" data-v="v-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Сегодня</button>
+  <button id="navProgress" data-v="v-progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19V5M3 19H22M6 15L11 9L15 12L22 4"/></svg>Прогресс</button><button data-v="v-hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>История</button>
+  <button data-v="v-rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Правила</button>
+</div></nav>
+
+<div class="modal" id="modal"><div class="sheet">
+  <h3 id="mTitle"></h3><p id="mText"></p>
+  <div class="btns"><button class="finish" id="mOk" style="margin:0">Да</button><button class="ghost" id="mCancel">Отмена</button></div>
+</div></div>
+
+<div class="modal" id="exModal"><div class="sheet">
+  <h3 id="xName"></h3>
+  <div class="chips" id="xChips"></div>
+  <div class="stage" id="xStage"></div>
+  <div class="cap" id="xCap"></div>
+  <h4 style="margin:14px 0 0;font-size:15px">Какие мышцы работают</h4>
+  <div class="map" id="xMap"></div>
+  <div class="legend"><span><i></i>главные мышцы</span><span><i class="s"></i>помогают</span></div>
+  <div class="steps2" id="xSteps"></div>
+  <div class="box good"><h4>✅ Главное</h4><ul id="xCues"></ul></div>
+  <div class="box bad"><h4>❌ Частые ошибки</h4><ul id="xBad"></ul></div>
+  <div class="btns" style="margin-top:12px">
+    <a class="ghost" id="xVideo" href="#" target="_blank" rel="noopener">▶ Посмотреть видео техники</a>
+    <button class="finish" id="xClose" style="margin:0">Понятно</button>
+  </div>
+</div></div>
+
+<div class="modal" id="guide"><div class="sheet">
+  <h3>Как пользоваться</h3>
+  <p>Минута — и всё понятно.</p>
+  <ol class="steps">
+    <li><span><b>Выбери тренировку.</b> Нажми «Начать курс» в день первого занятия. Затем чередуй А и Б.</span></li>
+    <li><span><b>Нажми «Как делать»</b> у упражнения: там карта мышц, пошаговая техника и ошибки.</span></li>
+    <li><span><b>Впиши вес</b> и делай подход. Сделал — нажми кружок, запустится таймер отдыха.</span></li>
+    <li><span><b>Было легко?</b> Отмечай только если во всех подходах достиг верхней границы с запасом 3 повтора.</span></li>
+    <li><span><b>Тренажёр занят?</b> Нажми «Замена».</span></li>
+    <li><span><b>В конце «Завершить»</b> — тренировка сохранится в «Историю» и календарь.</span></li>
+  </ol>
+  <button class="finish" id="gClose" style="margin:0">Понял, погнали</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+/* ================= ПРОГРАММА: неделя 1 ================= */
+const PROGRAM_WEEK = "Неделя 1 · обновляем вместе каждую неделю";
+
+const MUSCLE_RU = {
+  chest:"грудь", delts:"плечи", biceps:"бицепс", triceps:"трицепс", forearms:"предплечья",
+  abs:"пресс", obliques:"косые мышцы", quads:"передняя часть бедра", hamstrings:"задняя часть бедра",
+  glutes:"ягодицы", calves:"икры", lats:"широчайшие спины", traps:"трапеции и середина спины", lowerback:"поясница"
+};
+
+/* eq: тип снаряда. prim/sec: главные и вспомогательные мышцы.
+   pos: исходное положение. move: движение. cues: 3 главных правила. bad: частые ошибки. */
+const EX = {
+  /* ---------- РУКИ ---------- */
+  preacher:{name:"Сгибания на скамье Скотта", eq:"Тренажёр", kg:true, start:"10–15 кг",
+    prim:["biceps"], sec:["forearms"],
+    pos:"Сядь в тренажёр, подмышки плотно упираются в верх подушки, руки лежат на ней. Возьми ручки снизу.",
+    move:"Сгибай руки к плечам, вверху сожми бицепс на секунду. Опускай медленно, почти до прямых рук.",
+    cues:["Подушка держит локти, бицепс работает изолированно","Опускай за 2–3 секунды","Внизу не выпрямляй руки до щелчка"],
+    bad:["Отрывать локти от подушки","Бросать вес вниз"], alt:"conccurl"},
+  curl:{name:"Сгибания с гантелями стоя", eq:"Гантели", kg:true, start:"4–6 кг каждая",
+    prim:["biceps"], sec:["forearms"],
+    pos:"Встань прямо, гантели в опущенных руках, ладони смотрят вперёд. Локти прижаты к бокам.",
+    move:"Поднимай гантели к плечам, сгибая только локти. Вверху сожми бицепс, медленно опусти.",
+    cues:["Локти прижаты и не уходят вперёд","Корпус неподвижен","Опускание медленнее подъёма"],
+    bad:["Раскачиваться и закидывать вес спиной","Не опускать руки до конца"], alt:"cablecurl"},
+  hammer:{name:"Сгибания «молоток»", eq:"Гантели", kg:true, start:"4–6 кг каждая",
+    prim:["biceps","forearms"], sec:[],
+    pos:"Стоя, гантели в руках, ладони смотрят друг на друга, как будто держишь молотки.",
+    move:"Поднимай гантели к плечам, не разворачивая кисти. Плавно опускай.",
+    cues:["Ладони всё время смотрят друг на друга","Локти прижаты","Делает руку толще за счёт брахиалиса"],
+    bad:["Махать гантелями рывком","Поднимать плечи к ушам"], alt:"ropehammer"},
+  cablecurl:{name:"Сгибания на нижнем блоке", eq:"Блок", kg:true, start:"5–10 кг",
+    prim:["biceps"], sec:["forearms"],
+    pos:"Встань лицом к нижнему блоку с прямой рукоятью, шаг назад. Руки опущены, локти у боков.",
+    move:"Подтягивай рукоять к груди, сгибая локти. Вверху сожми бицепс, медленно опусти.",
+    cues:["Трос держит бицепс в напряжении всё движение","Локти неподвижны","Спина ровная"],
+    bad:["Отклоняться назад","Поднимать локти вперёд"], alt:"curl"},
+  conccurl:{name:"Концентрированные сгибания", eq:"Гантели", kg:true, start:"4–6 кг",
+    prim:["biceps"], sec:[],
+    pos:"Сядь на скамью, локоть упирается во внутреннюю часть бедра, гантель в опущенной руке.",
+    move:"Поднимай гантель к плечу, вверху сожми бицепс на секунду, медленно опусти. Потом другая рука.",
+    cues:["Локоть прижат к бедру","Движение только в локте","Медленно вниз"],
+    bad:["Помогать корпусом","Отрывать локоть от ноги"]},
+  ropehammer:{name:"«Молоток» на блоке с канатом", eq:"Блок", kg:true, start:"5–10 кг",
+    prim:["biceps","forearms"], sec:[],
+    pos:"Нижний блок с канатом. Возьми концы ладонями друг к другу, локти у боков.",
+    move:"Тяни концы каната к плечам, медленно опускай.",
+    cues:["Ладони друг к другу","Локти не двигаются","Плавно"],
+    bad:["Отклоняться назад","Рывки"]},
+  triceps:{name:"Разгибания на блоке с канатом", eq:"Блок", kg:true, start:"7–12 кг",
+    prim:["triceps"], sec:[],
+    pos:"Встань лицом к верхнему блоку, возьми канат. Локти прижаты к бокам, предплечья примерно параллельно полу.",
+    move:"Разгибай руки вниз до конца, внизу разведи концы каната в стороны. Плавно верни вверх.",
+    cues:["Локти приклеены к бокам","Работает только предплечье","Внизу полностью выпрями руки"],
+    bad:["Наваливаться корпусом на трос","Локти уезжают вперёд-назад"], alt:"closepush"},
+  french:{name:"Разгибание гантели из-за головы", eq:"Гантели", kg:true, start:"4–6 кг",
+    prim:["triceps"], sec:[],
+    pos:"Сядь на скамью со спинкой. Возьми одну гантель двумя руками и подними над головой.",
+    move:"Сгибая только локти, опусти гантель за голову. Разогни руки вверх.",
+    cues:["Локти смотрят вверх и не разъезжаются","Спина прижата","Качает самую большую часть трицепса"],
+    bad:["Разводить локти в стороны","Прогибаться в пояснице"], alt:"triceps"},
+  assistdip:{name:"Отжимания на брусьях в гравитроне", eq:"Тренажёр", kg:true, start:"противовес 30–40 кг",
+    prim:["triceps"], sec:["chest","delts"],
+    pos:"Встань коленями на платформу гравитрона, возьмись за брусья. Противовес помогает: чем он больше, тем легче.",
+    move:"Опускайся, сгибая локти примерно до прямого угла. Выжимай себя вверх.",
+    cues:["Корпус почти вертикальный — больше трицепса","Локти назад, а не в стороны","Ниже прямого угла не опускайся"],
+    bad:["Падать вниз без контроля","Поднимать плечи к ушам"], alt:"closepush"},
+  closepush:{name:"Отжимания узким хватом", eq:"Свой вес", kg:false,
+    prim:["triceps"], sec:["chest"],
+    pos:"Упор лёжа, ладони под грудью на ширине плеч. Тело — ровная линия.",
+    move:"Опускайся, прижимая локти к корпусу. Выжимай себя вверх.",
+    cues:["Локти вдоль тела","Тело не провисает","Тяжело — делай с колен"],
+    bad:["Разводить локти","Провисать в пояснице"]},
+
+  /* ---------- НОГИ ---------- */
+  hack:{name:"Гакк-присед в тренажёре", eq:"Тренажёр", kg:true, start:"пустой тренажёр или +10 кг",
+    prim:["quads","glutes"], sec:["hamstrings"],
+    pos:"Встань спиной к наклонной спинке, плечи под валиками, ноги на платформе на ширине плеч.",
+    move:"Сними упоры, опускайся, пока бёдра не станут параллельны платформе. Вставай, отталкиваясь всей стопой.",
+    cues:["Спина и таз прижаты к спинке","Колени смотрят туда же, куда носки","Вверху колени не до щелчка"],
+    bad:["Отрывать пятки","Сводить колени внутрь"], alt:"squat"},
+  legpress:{name:"Жим ногами в тренажёре", eq:"Тренажёр", kg:true, start:"30–40 кг",
+    prim:["quads","glutes"], sec:["hamstrings"],
+    pos:"Сядь, поясница прижата к спинке. Ноги на платформе на ширине плеч.",
+    move:"Опускай платформу, сгибая колени примерно до прямого угла. Выжимай вверх.",
+    cues:["Поясница прижата всё время","Колени в сторону носков","Вверху ноги чуть согнуты"],
+    bad:["Отрывать таз и поясницу от сиденья","Выпрямлять колени до щелчка"], alt:"hack"},
+  legext:{name:"Разгибания ног в тренажёре", eq:"Тренажёр", kg:true, start:"15–20 кг",
+    prim:["quads"], sec:[],
+    pos:"Сядь, спина прижата, валик лежит на голенях над стопами. Колени на краю сиденья.",
+    move:"Разгибай ноги до прямых, вверху задержись на секунду. Медленно опускай.",
+    cues:["Держись за ручки, таз не отрывай","Пауза вверху","Опускание за 2 секунды"],
+    bad:["Бросать вес вниз","Рывок с раскачкой"], alt:"lunge"},
+  legcurl:{name:"Сгибания ног лёжа в тренажёре", eq:"Тренажёр", kg:true, start:"15–20 кг",
+    prim:["hamstrings"], sec:["calves"],
+    pos:"Ляг на живот, валик чуть выше пяток, колени на краю скамьи. Держись за ручки.",
+    move:"Сгибай ноги, подтягивая валик к ягодицам. Медленно разгибай.",
+    cues:["Таз прижат к скамье","Медленно вниз","Полная амплитуда"],
+    bad:["Поднимать таз","Махать ногами"], alt:"rdl"},
+  rdl:{name:"Румынская тяга с гантелями", eq:"Гантели", kg:true, start:"6–8 кг каждая",
+    prim:["hamstrings","glutes"], sec:["lowerback"],
+    pos:"Стоя, гантели перед бёдрами, колени чуть согнуты, спина прямая.",
+    move:"Отводи таз назад, гантели скользят вдоль ног до середины голени. Возвращайся, толкая таз вперёд.",
+    cues:["Спина прямая, как доска","Движение тазом назад, а не наклоном","Чувствуй растяжение сзади бедра"],
+    bad:["Круглить спину","Приседать вместо наклона"]},
+  calfpress:{name:"Подъём на носки в тренажёре", eq:"Тренажёр", kg:true, start:"20–30 кг",
+    prim:["calves"], sec:[],
+    pos:"В тренажёре для жима ногами поставь на край платформы только носки, ноги почти прямые.",
+    move:"Толкай платформу носками до упора, задержись на секунду. Медленно опускай пятки как можно ниже.",
+    cues:["Колени почти прямые и неподвижные","Пауза вверху","Полная амплитуда"],
+    bad:["Пружинить быстро","Сгибать колени"], alt:"calfstand"},
+  calfstand:{name:"Подъём на носки стоя с гантелями", eq:"Гантели", kg:true, start:"без веса или 6–8 кг",
+    prim:["calves"], sec:[],
+    pos:"Встань носками на край ступеньки или блина, пятки свисают. Гантели в руках.",
+    move:"Поднимайся на носки как можно выше, опускай пятки ниже ступеньки.",
+    cues:["Пауза вверху","Медленно вниз","Держись рукой за опору для равновесия"],
+    bad:["Пружинить","Неполная амплитуда"]},
+  squat:{name:"Гоблет-присед", eq:"Гантели", kg:true, start:"8–10 кг",
+    prim:["quads","glutes"], sec:["hamstrings","abs"],
+    pos:"Держи гантель вертикально у груди, ноги чуть шире плеч, носки слегка в стороны.",
+    move:"Приседай, отводя таз назад, до параллели бёдер с полом. Вставай через пятки.",
+    cues:["Спина прямая, грудь вперёд","Колени в сторону носков","Пятки не отрываются"],
+    bad:["Круглить спину","Сводить колени внутрь"], alt:"legpress"},
+  lunge:{name:"Выпады с гантелями", eq:"Гантели", kg:true, start:"без веса, потом 4–6 кг",
+    prim:["quads","glutes"], sec:["hamstrings"],
+    pos:"Стоя прямо, гантели в опущенных руках.",
+    move:"Сделай широкий шаг вперёд и опустись, пока заднее колено почти не коснётся пола. Оттолкнись передней ногой и вернись.",
+    cues:["Корпус вертикальный","Переднее колено над стопой","Широкий шаг"],
+    bad:["Короткий шаг, колено далеко за носком","Заваливаться вперёд"]},
+
+  /* ---------- ГРУДЬ И ПЛЕЧИ ---------- */
+  chestpress:{name:"Жим от груди в тренажёре", eq:"Тренажёр", kg:true, start:"15–25 кг",
+    prim:["chest"], sec:["triceps","delts"],
+    pos:"Настрой сиденье: ручки на уровне середины груди. Спина и лопатки прижаты.",
+    move:"Выжимай ручки вперёд почти до прямых рук. Медленно возвращай, пока не почувствуешь растяжение груди.",
+    cues:["Лопатки сведены и прижаты к спинке","Локти чуть ниже плеч","Медленный возврат"],
+    bad:["Отрывать спину","Поднимать плечи к ушам"], alt:"dbpress"},
+  dbpress:{name:"Жим гантелей лёжа", eq:"Гантели", kg:true, start:"6–8 кг каждая",
+    prim:["chest"], sec:["triceps","delts"],
+    pos:"Ляг на скамью, гантели над грудью, лопатки сведены и прижаты к скамье.",
+    move:"Опускай гантели к краям груди, локти под углом около 45° к телу. Выжимай вверх.",
+    cues:["Лопатки сведены","Локти не разводи на 90°","Ноги упираются в пол"],
+    bad:["Отрывать таз от скамьи","Стучать гантелями вверху"], alt:"chestpress"},
+  incline:{name:"Жим гантелей на наклонной скамье", eq:"Гантели", kg:true, start:"5–7 кг каждая",
+    prim:["chest","delts"], sec:["triceps"],
+    pos:"Наклон спинки 30°. Ляг, гантели над верхом груди, лопатки сведены.",
+    move:"Опускай гантели к верху груди, выжимай вверх, слегка сводя их.",
+    cues:["Наклон не больше 30–45°","Лопатки прижаты","Качает верх груди — грудь выглядит объёмнее"],
+    bad:["Слишком крутой наклон — работают только плечи","Прогибаться в пояснице"], alt:"chestpress"},
+  fly:{name:"Бабочка (сведение рук в тренажёре)", eq:"Тренажёр", kg:true, start:"10–20 кг",
+    prim:["chest"], sec:["delts"],
+    pos:"Сядь, спина прижата. Ручки на уровне груди, локти чуть согнуты.",
+    move:"Своди руки перед собой, сжимая грудь. Медленно разводи до уровня плеч.",
+    cues:["Локти чуть согнуты всё время","Сожми грудь в точке сведения","Не разводи руки за спину"],
+    bad:["Работать руками, а не грудью","Сильный рывок"], alt:"cablefly"},
+  cablefly:{name:"Сведение рук в кроссовере", eq:"Блок", kg:true, start:"5–7 кг на сторону",
+    prim:["chest"], sec:["delts"],
+    pos:"Встань между двумя верхними блоками, шаг вперёд, корпус слегка наклонён.",
+    move:"Своди рукояти перед грудью по дуге, локти чуть согнуты. Медленно разводи.",
+    cues:["Движение по дуге, как обнимаешь бочку","Локти зафиксированы","Сожми грудь внизу"],
+    bad:["Сгибать и разгибать локти — это уже жим","Раскачиваться"]},
+  shoulderpress:{name:"Жим вверх в тренажёре на плечи", eq:"Тренажёр", kg:true, start:"10–20 кг",
+    prim:["delts"], sec:["triceps"],
+    pos:"Сядь, спина прижата, ручки на уровне плеч.",
+    move:"Выжимай ручки вверх, не выпрямляя локти до щелчка. Медленно опускай до уровня плеч.",
+    cues:["Спина прижата к спинке","Не прогибайся в пояснице","Плавно вниз"],
+    bad:["Выгибать поясницу","Поднимать плечи к ушам"], alt:"ohp"},
+  ohp:{name:"Жим гантелей сидя вверх", eq:"Гантели", kg:true, start:"4–6 кг каждая",
+    prim:["delts"], sec:["triceps"],
+    pos:"Сядь на скамью с вертикальной спинкой, гантели у ушей, ладони вперёд.",
+    move:"Выжимай гантели над головой, опускай до уровня ушей.",
+    cues:["Спина прижата","Пресс напряжён","Гантели над плечами, а не впереди"],
+    bad:["Прогиб в пояснице","Опускать слишком низко"], alt:"shoulderpress"},
+  lateral:{name:"Махи гантелями в стороны", eq:"Гантели", kg:true, start:"2–4 кг каждая",
+    prim:["delts"], sec:["traps"],
+    pos:"Стоя, гантели по бокам, локти чуть согнуты, корпус чуть наклонён вперёд.",
+    move:"Поднимай руки через стороны до уровня плеч. Медленно опускай.",
+    cues:["Лёгкий вес, чистое движение","Поднимай локтями, а не кистями","Делает плечи шире"],
+    bad:["Раскачиваться корпусом","Поднимать выше плеч и плечи к ушам"]},
+
+  /* ---------- СПИНА ---------- */
+  latpull:{name:"Тяга верхнего блока к груди", eq:"Блок", kg:true, start:"20–30 кг",
+    prim:["lats"], sec:["biceps","traps"],
+    pos:"Сядь, ноги под валиком. Возьми широкую рукоять чуть шире плеч, грудь вперёд.",
+    move:"Тяни рукоять к верху груди, ведя локти вниз и назад. Медленно отпускай вверх.",
+    cues:["Тяни локтями, а не кистями","Грудь вперёд, лёгкий отклон","Вверху полностью вытяни руки"],
+    bad:["Сильно отклоняться назад","Тянуть рукоять за голову"], alt:"dbrow"},
+  assistpull:{name:"Подтягивания в гравитроне", eq:"Тренажёр", kg:true, start:"противовес 35–45 кг",
+    prim:["lats"], sec:["biceps","traps"],
+    pos:"Встань коленями на платформу, возьмись за верхние ручки. Противовес помогает: чем больше, тем легче.",
+    move:"Подтягивайся, пока подбородок не окажется над ручками. Медленно опускайся.",
+    cues:["Тянись грудью вверх","Внизу полностью выпрями руки","Каждую неделю уменьшай противовес"],
+    bad:["Дёргаться рывками","Не опускаться до конца"], alt:"latpull"},
+  row:{name:"Горизонтальная тяга блока", eq:"Блок", kg:true, start:"20–30 кг",
+    prim:["lats","traps"], sec:["biceps"],
+    pos:"Сядь, ноги на упоре, колени чуть согнуты. Возьми рукоять, спина прямая.",
+    move:"Тяни рукоять к животу, в конце сведи лопатки. Медленно отпускай вперёд.",
+    cues:["Спина вертикальная","Сведи лопатки в конце","Плечи вниз, от ушей"],
+    bad:["Раскачиваться корпусом вперёд-назад","Круглить спину"], alt:"dbrow"},
+  hammerrow:{name:"Тяга в рычажном тренажёре (Хаммер)", eq:"Тренажёр", kg:true, start:"10–20 кг",
+    prim:["lats","traps"], sec:["biceps"],
+    pos:"Грудь прижата к упору, возьми ручки, руки прямые.",
+    move:"Тяни ручки к поясу, сводя лопатки. Медленно отпускай.",
+    cues:["Грудь не отрывается от упора","Локти вдоль корпуса","Пауза в конце"],
+    bad:["Отрываться от упора","Тянуть одними руками"], alt:"row"},
+  dbrow:{name:"Тяга гантели в наклоне", eq:"Гантели", kg:true, start:"8–10 кг",
+    prim:["lats"], sec:["biceps","traps"],
+    pos:"Колено и рука упираются в скамью, спина ровная, как стол. Гантель в свободной руке.",
+    move:"Тяни гантель к поясу локтем вверх-назад. Медленно опускай. Потом другая сторона.",
+    cues:["Спина параллельно полу","Тяни к поясу, а не к груди","Не разворачивай корпус"],
+    bad:["Круглить спину","Дёргать рывком"]},
+  facepull:{name:"Тяга каната к лицу", eq:"Блок", kg:true, start:"7–12 кг",
+    prim:["delts","traps"], sec:[],
+    pos:"Блок на уровне лица, канат. Возьми концы, шаг назад.",
+    move:"Тяни канат к лицу, разводя руки в стороны, локти высоко. Сведи лопатки.",
+    cues:["Локти выше кистей","Сведи лопатки","Полезно для осанки"],
+    bad:["Тянуть вниз к груди","Отклоняться назад"], alt:"reversefly"},
+  reversefly:{name:"Махи гантелями в наклоне", eq:"Гантели", kg:true, start:"2–3 кг каждая",
+    prim:["delts","traps"], sec:[],
+    pos:"Наклонись вперёд почти параллельно полу, спина ровная, гантели внизу.",
+    move:"Разводи гантели в стороны до уровня плеч, сводя лопатки. Медленно опускай.",
+    cues:["Лёгкий вес","Спина ровная","Локти чуть согнуты"],
+    bad:["Рывки корпусом","Круглая спина"]},
+  hyper:{name:"Гиперэкстензия", eq:"Тренажёр", kg:false,
+    prim:["lowerback","glutes"], sec:["hamstrings"],
+    pos:"Валик под тазом, ноги зафиксированы. Руки скрещены на груди.",
+    move:"Опускайся плавно, потом поднимайся до прямой линии тела, не выше.",
+    cues:["Поднимайся до прямой линии","Плавно, без рывков","Спина ровная"],
+    bad:["Перегибаться назад вверху","Рывки"]},
+
+  /* ---------- ПРЕСС ---------- */
+  kneeraise:{name:"Подъём коленей на брусьях", eq:"Тренажёр", kg:false,
+    prim:["abs"], sec:["obliques"],
+    pos:"Тренажёр со спинкой и подлокотниками («капитанский стул»). Упрись предплечьями, спина прижата.",
+    move:"Поднимай колени к груди, немного скручивая таз вверх. Медленно опускай.",
+    cues:["Спина прижата к спинке","Не раскачивай ноги","Выдох на подъёме"],
+    bad:["Махать ногами по инерции","Опускать ноги рывком"], alt:"hangknee"},
+  hangknee:{name:"Подъём коленей в висе на турнике", eq:"Свой вес", kg:false,
+    prim:["abs"], sec:["obliques","forearms"],
+    pos:"Повисни на турнике, руки на ширине плеч.",
+    move:"Поднимай колени к груди, медленно опускай.",
+    cues:["Не раскачивайся","Медленно вниз","Выдох на подъёме"],
+    bad:["Махать ногами","Рывки"]},
+  cablecrunch:{name:"Скручивания на верхнем блоке", eq:"Блок", kg:true, start:"15–25 кг",
+    prim:["abs"], sec:["obliques"],
+    pos:"Встань на колени лицом к верхнему блоку, канат держи у головы.",
+    move:"Скручивайся вниз за счёт пресса, будто тянешь локти к коленям. Медленно вернись.",
+    cues:["Таз неподвижен","Скручивай спину, а не кланяйся","Выдох вниз"],
+    bad:["Тянуть руками","Садиться тазом на пятки"], alt:"kneeraise"},
+
+  /* ---------- ДОМА ---------- */
+  h_squat:{name:"Приседания", eq:"Свой вес", kg:false, prim:["quads","glutes"], sec:["hamstrings"],
+    pos:"Ноги на ширине плеч, руки вперёд.", move:"Таз назад и вниз до параллели бёдер с полом, вставай через пятки.",
+    cues:["Спина прямая","Колени в сторону носков","Пятки на полу"], bad:["Круглая спина","Колени внутрь"]},
+  h_push:{name:"Отжимания", eq:"Свой вес", kg:false, prim:["chest","triceps"], sec:["delts"],
+    pos:"Упор лёжа, ладони чуть шире плеч.", move:"Опускайся, пока грудь почти не коснётся пола, выжимай вверх.",
+    cues:["Тело — ровная линия","Локти под 45°","Тяжело — с колен"], bad:["Провисание","Неполная амплитуда"]},
+  h_lunge:{name:"Выпады на месте", eq:"Свой вес", kg:false, prim:["quads","glutes"], sec:["hamstrings"],
+    pos:"Стоя прямо.", move:"Широкий шаг вперёд, опусти заднее колено почти до пола, вернись.",
+    cues:["Корпус ровный","Колено над стопой","Широкий шаг"], bad:["Короткий шаг","Заваливаться вперёд"]},
+  h_bridge:{name:"Ягодичный мостик", eq:"Свой вес", kg:false, prim:["glutes"], sec:["hamstrings"],
+    pos:"Лёжа на спине, ноги согнуты, стопы на полу.", move:"Поднимай таз вверх, сожми ягодицы на секунду, опусти.",
+    cues:["Толкай пятками","Пауза вверху","Не прогибай поясницу"], bad:["Работать поясницей","Спешить"]},
+  h_superman:{name:"Супермен", eq:"Свой вес", kg:false, prim:["lowerback"], sec:["glutes","traps"],
+    pos:"Лёжа на животе, руки вытянуты вперёд.", move:"Одновременно приподними руки и ноги, задержись на секунду, опусти.",
+    cues:["Плавно","Пауза вверху","Взгляд в пол"], bad:["Рывки","Задирать голову"]},
+  h_plank:{name:"Планка", eq:"Свой вес", kg:false, prim:["abs"], sec:["obliques","delts"],
+    pos:"Упор на локти и носки.", move:"Держи тело ровной линией нужное время.",
+    cues:["Пресс и ягодицы напряжены","Таз не провисает","Дыши ровно"], bad:["Поднимать таз высоко","Провисать"]},
+
+  /* ---------- РАСТЯЖКА ---------- */
+  s_quad:{name:"Передняя поверхность бедра", eq:"Растяжка", kg:false, prim:["quads"], sec:[],
+    pos:"Стоя, держись за стену.", move:"Возьми стопу рукой и подтяни пятку к ягодице. Колени рядом.",
+    cues:["30 секунд на ногу","Без боли","Дыши спокойно"], bad:["Тянуть рывками"]},
+  s_ham:{name:"Наклон к прямой ноге", eq:"Растяжка", kg:false, prim:["hamstrings"], sec:["lowerback"],
+    pos:"Сидя, одна нога прямая.", move:"Тянись грудью к колену с прямой спиной.",
+    cues:["30 секунд на ногу","Спина прямая","Без боли"], bad:["Круглить спину"]},
+  s_chest:{name:"Грудь в дверном проёме", eq:"Растяжка", kg:false, prim:["chest"], sec:["delts"],
+    pos:"Предплечья упираются в косяки двери.", move:"Мягко подайся грудью вперёд.",
+    cues:["30 секунд","Плечи вниз","Без боли"], bad:["Тянуть через боль"]},
+  s_back:{name:"Поза ребёнка", eq:"Растяжка", kg:false, prim:["lats","lowerback"], sec:[],
+    pos:"Сядь на пятки.", move:"Вытяни руки вперёд по полу и опусти грудь к коленям.",
+    cues:["40 секунд","Дыши глубоко","Расслабься"], bad:["Задерживать дыхание"]},
+  s_arms:{name:"Бицепс и трицепс", eq:"Растяжка", kg:false, prim:["biceps","triceps"], sec:[],
+    pos:"Стоя у стены.", move:"Бицепс: ладонь на стену, отвернись от неё. Трицепс: согни руку за головой и придержи локоть другой рукой.",
+    cues:["По 30 секунд","Мягко","Без боли"], bad:["Рывки"]},
+  s_calf:{name:"Икры у стены", eq:"Растяжка", kg:false, prim:["calves"], sec:[],
+    pos:"Руки на стене, одна нога сзади.", move:"Задняя пятка прижата к полу, подайся вперёд.",
+    cues:["30 секунд на ногу","Пятка на полу","Нога прямая"], bad:["Отрывать пятку"]}
+};
+
+/* Меню тренировок. focus — какие мышцы качает (для рекомендаций). letter — буква в календаре. */
+const WORKOUTS = {
+  arms:{name:"Руки", emoji:"💪", letter:"Р", time:"~60 мин", focus:["biceps","triceps","forearms"],
+    desc:"Бицепс и трицепс со всех сторон: тренажёр, блок, гантели.",
+    cool:"Растяни бицепс и трицепс у стены по 30 секунд, потом повиси на турнике 20 секунд.",
+    items:[["preacher",3,"3 × 10–12"],["curl",3,"3 × 10–12"],["hammer",3,"3 × 12"],["assistdip",3,"3 × 8–12"],["triceps",3,"3 × 12"],["french",3,"3 × 10–12"],["cablecurl",2,"2 × 15 — добивка"]]},
+  legs:{name:"Ноги", emoji:"🦵", letter:"Н", time:"~65 мин", focus:["quads","hamstrings","glutes","calves"],
+    desc:"Гакк-присед, жим ногами, тренажёры на бёдра и икры.",
+    cool:"Растяни переднюю и заднюю поверхность бедра и икры, по 30 секунд на ногу.",
+    items:[["hack",3,"3 × 10"],["legpress",3,"3 × 10–12"],["legext",3,"3 × 12"],["legcurl",3,"3 × 12"],["rdl",3,"3 × 10"],["calfpress",3,"3 × 15"],["kneeraise",3,"3 × 12"]]},
+  chest:{name:"Грудь и плечи", emoji:"🛡️", letter:"Г", time:"~65 мин", focus:["chest","delts","triceps"],
+    desc:"Жимы в тренажёрах, бабочка, плечи и немного трицепса.",
+    cool:"Растяни грудь в дверном проёме и плечи, по 30 секунд.",
+    items:[["chestpress",3,"3 × 10"],["incline",3,"3 × 10"],["fly",3,"3 × 12"],["shoulderpress",3,"3 × 10"],["lateral",3,"3 × 12–15"],["triceps",2,"2 × 12"],["cablecrunch",3,"3 × 12–15"]]},
+  back:{name:"Спина", emoji:"🪽", letter:"С", time:"~65 мин", focus:["lats","traps","lowerback","biceps"],
+    desc:"Широкая спина: гравитрон, блоки, Хаммер и немного бицепса.",
+    cool:"Поза ребёнка 40 секунд, повиси на турнике, растяни бицепс.",
+    items:[["latpull",3,"3 × 10–12"],["assistpull",3,"3 × 8"],["row",3,"3 × 10–12"],["hammerrow",3,"3 × 10"],["facepull",3,"3 × 15"],["hyper",2,"2 × 12"],["curl",2,"2 × 12"]]},
+  full1:{name:"Всё тело 1", emoji:"⚡", letter:"1", time:"~75 мин", focus:["quads","chest","lats","biceps","triceps"],
+    desc:"Твоя прошлая тренировка А: всё тело и блок на руки.",
+    cool:"Растяни бёдра, грудь и бицепс по 20–30 секунд.",
+    items:[["legpress",3,"3 × 10–12"],["dbpress",3,"3 × 8–12"],["latpull",3,"3 × 10–12"],["rdl",3,"3 × 10"],["curl",3,"3 × 10–12"],["triceps",3,"3 × 12"],["hammer",2,"2 × 12"],["kneeraise",3,"3 × 10–15"]]},
+  full2:{name:"Всё тело 2", emoji:"⚡", letter:"2", time:"~75 мин", focus:["quads","delts","lats","biceps","triceps"],
+    desc:"Твоя прошлая тренировка Б: всё тело и блок на руки.",
+    cool:"Растяни ноги, плечи и трицепс по 20–30 секунд.",
+    items:[["squat",3,"3 × 10–12"],["row",3,"3 × 10–12"],["ohp",3,"3 × 10"],["lunge",2,"2 × 10 на ногу"],["cablecurl",3,"3 × 12"],["french",3,"3 × 10–12"],["lateral",2,"2 × 12–15"],["cablecrunch",3,"3 × 12–15"]]},
+  home:{name:"Дома без зала", emoji:"🏠", letter:"Д", time:"~30 мин", focus:[], extra:true,
+    desc:"Если в зал никак. Нужен только коврик.",
+    cool:"Растяни ноги, грудь и спину по 20–30 секунд.",
+    items:[["h_squat",3,"3 × 15"],["h_push",3,"3 × максимум"],["h_lunge",3,"3 × 10 на ногу"],["h_bridge",3,"3 × 15"],["h_superman",3,"3 × 12"],["h_plank",3,"3 × 30–45 сек"]]},
+  stretch:{name:"Растяжка", emoji:"🧘", letter:"~", time:"~15 мин", focus:[], extra:true,
+    desc:"Лёгкая растяжка в день отдыха, чтобы быстрее восстановиться.",
+    cool:"Минуту спокойно подыши, и готово.",
+    items:[["s_quad",1,"30 сек на ногу"],["s_ham",1,"30 сек на ногу"],["s_chest",1,"30 сек"],["s_back",1,"40 сек"],["s_arms",1,"по 30 сек"],["s_calf",1,"30 сек на ногу"]]}
+};
+const MENU_MAIN = ["arms","legs","chest","back","full1","full2"];
+const MENU_EXTRA = ["home","stretch"];
+/* старые тренировки из истории */
+const LEGACY_W = {A:{name:"Всё тело (А)", letter:"А"}, B:{name:"Всё тело (Б)", letter:"Б"}, C:{name:"Спина и бицепс", letter:"В"}, H:{name:"Дома", letter:"Д"}, S:{name:"Растяжка", letter:"~"}};
+const LEGACY_EX = {calf:"Подъёмы на носки стоя", pushup:"Отжимания", legraise:"Подъёмы ног лёжа", crunch:"Скручивания", x_hammer:"Сгибания «молоток»", x_rope:"Разгибания с канатом", rope:"Разгибания с канатом", legcurl:"Сгибания ног"};
+/* ================= ДВИЖОК АНИМАЦИЙ =================
+   Поза задаётся углами суставов (0° — вправо, 90° — вниз, -90° — вверх).
+   Длины костей постоянные, поэтому руки и ноги не «растягиваются». */
+const L = {tor:44, neck:13, ua:24, fa:22, th:32, sh:32, ft:11};
+const rad = a => a * Math.PI / 180;
+const dir = a => [Math.cos(rad(a)), Math.sin(rad(a))];
+const add = (p, a, len) => { const d = dir(a); return [p[0] + d[0]*len, p[1] + d[1]*len]; };
+const sub = (p, a, len) => add(p, a, -len);
+
+function solve(q){
+  const J = {};
+  const uaL = L.ua * (q.uas || 1), faL = L.fa * (q.fas || 1);
+  if (q.front) {
+    // вид спереди: P — центр таза, корпус вертикальный
+    J.P = q.at; J.S = [q.at[0], q.at[1] - L.tor]; J.H = [q.at[0], q.at[1] - L.tor - L.neck];
+    J.SL = [J.S[0] - 13, J.S[1] + 3]; J.SR = [J.S[0] + 13, J.S[1] + 3];
+    if (q.ex != null) { J.EL = [J.SL[0] - q.ex, J.SL[1] + q.ey]; J.ER = [J.SR[0] + q.ex, J.SR[1] + q.ey]; }
+    else { J.EL = add(J.SL, q.ua, uaL); J.ER = add(J.SR, 180 - q.ua, uaL); }
+    J.WL = add(J.EL, q.fa, faL); J.WR = add(J.ER, 180 - q.fa, faL);
+    J.HL = [J.P[0] - 8, J.P[1]]; J.HR = [J.P[0] + 8, J.P[1]];
+    if (q.sit) { J.KL = [J.HL[0] - 2, J.HL[1] + 10]; J.KR = [J.HR[0] + 2, J.HR[1] + 10]; J.FL = [J.KL[0], J.KL[1] + 30]; J.FR = [J.KR[0], J.KR[1] + 30]; }
+    else { J.KL = [J.HL[0] - 2, J.HL[1] + 32]; J.KR = [J.HR[0] + 2, J.HR[1] + 32]; J.FL = [J.KL[0] - 1, J.KL[1] + 31]; J.FR = [J.KR[0] + 1, J.KR[1] + 31]; }
+    return J;
+  }
+  const r = q.root || "P";
+  if (r === "P") { J.P = q.at; J.S = add(J.P, q.tor, L.tor); J.E = add(J.S, q.ua, uaL); J.W = add(J.E, q.fa, faL); J.K = add(J.P, q.th, L.th); J.F = add(J.K, q.sh, L.sh); }
+  if (r === "F" || r === "T") {
+    if (r === "T") { J.T = q.at; J.F = sub(J.T, q.ft || 0, L.ft); } else J.F = q.at;
+    J.K = sub(J.F, q.sh, L.sh); J.P = sub(J.K, q.th, L.th); J.S = add(J.P, q.tor, L.tor); J.E = add(J.S, q.ua, uaL); J.W = add(J.E, q.fa, faL);
+  }
+  if (r === "W") { J.W = q.at; J.E = sub(J.W, q.fa, faL); J.S = sub(J.E, q.ua, uaL); J.P = sub(J.S, q.tor, L.tor); J.K = add(J.P, q.th, L.th); J.F = add(J.K, q.sh, L.sh); }
+  J.H = add(J.S, q.hd != null ? q.hd : q.tor, L.neck);
+  if (!J.T) J.T = add(J.F, q.ft || 0, L.ft);
+  if (q.th2 != null) { J.K2 = add(J.P, q.th2, L.th); J.F2 = add(J.K2, q.sh2, L.sh); J.T2 = add(J.F2, q.ft2 || 0, L.ft); }
+  if (q.ua2 != null) { J.E2 = add(J.S, q.ua2, L.ua); J.W2 = add(J.E2, q.fa2, L.fa); }
+  return J;
+}
+function lerpPose(a, b, t){
+  const o = {};
+  for (const k in a) {
+    const v = a[k], w = b[k] !== undefined ? b[k] : v;
+    if (Array.isArray(v)) o[k] = [v[0] + (w[0]-v[0])*t, v[1] + (w[1]-v[1])*t];
+    else if (typeof v === "number") o[k] = v + (w - v)*t;
+    else o[k] = v;
+  }
+  return o;
+}
+function pt(spec, J){
+  if (typeof spec === "string") return J[spec];
+  if (typeof spec[0] === "string") { const p = J[spec[0]]; return [p[0] + spec[1], p[1] + spec[2]]; }
+  return spec;
+}
+
+const SVGN = "http://www.w3.org/2000/svg";
+const ANIM_LIVE = [];
+let animLoop = null;
+/* темп: усилие 1.1 c, пауза 0.35, возврат 1.9 c, пауза 0.35 */
+const T_UP = 1100, T_H1 = 350, T_DN = 1900, T_H2 = 350, T_ALL = T_UP + T_H1 + T_DN + T_H2;
+const ease = x => x < .5 ? 2*x*x : 1 - Math.pow(-2*x + 2, 2)/2;
+function phaseAt(ms, eff){
+  // eff=1: сначала усилие p0→p1. eff=0: сначала медленно p0→p1, потом усилие обратно.
+  const m = ms % T_ALL;
+  const firstDur = eff ? T_UP : T_DN, secDur = eff ? T_DN : T_UP;
+  if (m < firstDur) return {t: ease(m/firstDur), effort: !!eff};
+  if (m < firstDur + T_H1) return {t: 1, effort: !!eff, hold: true};
+  if (m < firstDur + T_H1 + secDur) return {t: 1 - ease((m - firstDur - T_H1)/secDur), effort: !eff};
+  return {t: 0, effort: !eff, hold: true};
+}
+
+function buildBody(svg, mk, front, ghost){
+  const segs = front
+    ? [["HL","KL",10,"leg"],["KL","FL",8,"leg"],["HR","KR",10,"leg"],["KR","FR",8,"leg"],["P","S",18,"tor"],["SL","SR",9,"shl"],["SL","EL",8,"arm"],["EL","WL",7,"arm"],["SR","ER",8,"arm"],["ER","WR",7,"arm"]]
+    : [["P","K2",9,"leg2"],["K2","F2",7,"leg2"],["F2","T2",5,"leg2"],["S","E2",7,"arm2"],["E2","W2",6,"arm2"],["P","K",10,"leg"],["K","F",8,"leg"],["F","T",6,"leg"],["P","S",15,"tor"],["S","E",8,"arm"],["E","W",7,"arm"]];
+  return segs.map(s => ({a:s[0], b:s[1], part:s[3], el: mk("line", {"stroke-width": s[2], "stroke-linecap":"round"})}));
+}
+
+function mountAnim(el, key, opts){
+  const A = ANIMS[key]; if (!A) { el.innerHTML = ""; return; }
+  opts = opts || {};
+  el.innerHTML = "";
+  const svg = document.createElementNS(SVGN, "svg");
+  svg.setAttribute("viewBox", A.vb || "0 0 200 150");
+  svg.setAttribute("class", "anim-svg");
+  el.appendChild(svg);
+  const mk = (t, a, parent) => { const e = document.createElementNS(SVGN, t); for (const k in a) e.setAttribute(k, a[k]); (parent || svg).appendChild(e); return e; };
+  const defs = mk("defs", {});
+  const mid = "ah" + Math.random().toString(36).slice(2, 8);
+  const mkr = mk("marker", {id: mid, viewBox:"0 0 10 10", refX:"7", refY:"5", markerWidth:"5", markerHeight:"5", orient:"auto-start-reverse"}, defs);
+  mk("path", {d:"M1,1 L8,5 L1,9", fill:"none", "stroke-width":"2", "stroke-linecap":"round", class:"an-arrow-head"}, mkr);
+  mk("rect", {x:-20, y:140, width:260, height:30, class:"an-floor"});
+  const front = !!A.p0.front;
+  const P0 = A.p0, P1 = Object.assign({}, A.p0, A.p1);
+  const J0 = solve(P0), J1 = solve(P1);
+  const hot = new Set(A.hot || []);
+  if (opts.mini) {
+    // в маленькой карточке приближаем к человеку
+    const pts = [...Object.values(J0), ...Object.values(J1)].filter(p => Array.isArray(p));
+    let x0 = Math.min(...pts.map(p => p[0])) - 14, x1 = Math.max(...pts.map(p => p[0])) + 14;
+    let y0 = Math.min(...pts.map(p => p[1])) - 14, y1 = Math.max(...pts.map(p => p[1])) + 10;
+    let w = x1 - x0, h = y1 - y0;
+    if (w < h) { x0 -= (h - w)/2; w = h; } else { y0 -= (w - h)/2; h = w; }
+    svg.setAttribute("viewBox", `${x0} ${y0} ${w} ${h}`);
+  }
+  // статичные детали тренажёра
+  (A.rects || []).forEach(r => mk("rect", Object.assign({rx:3, class: r.cls || "an-mach2"}, r)));
+  // призрак конечной позы
+  if (!opts.mini) {
+    const g = buildBody(svg, mk, front, true);
+    g.forEach(s => { s.el.setAttribute("class", "an-ghost"); const a = J1[s.a], b = J1[s.b]; if (!a || !b) { s.el.remove(); return; } s.el.setAttribute("x1", a[0]); s.el.setAttribute("y1", a[1]); s.el.setAttribute("x2", b[0]); s.el.setAttribute("y2", b[1]); });
+    const gh = mk("circle", {r: 9, class:"an-ghost-head"}); gh.setAttribute("cx", J1.H[0]); gh.setAttribute("cy", J1.H[1]);
+  }
+  // движущиеся детали тренажёра (под телом)
+  const parts = (A.parts || []).map(p => {
+    if (p.t === "line") return Object.assign({}, p, {el: mk("line", {"stroke-width": p.w || 6, "stroke-linecap":"round", class: p.c === "c" ? "an-cable" : p.c === "pad" ? "an-pad" : p.c === "plate" ? "an-plateline" : "an-mach"})});
+    if (p.t === "stack") return Object.assign({}, p, {el: mk("g", {})});
+    if (p.t === "circ") return Object.assign({}, p, {el: mk("circle", {r: p.r || 5, class: "an-pad"})});
+    return p;
+  });
+  parts.filter(p => p.t === "stack").forEach(p => { for (let i = 0; i < (p.n || 3); i++) mk("rect", {x: p.x, y: i*7, width: p.w || 18, height: 6, rx: 1.5, class: i === 0 ? "an-plate" : "an-plate2"}, p.el); });
+  // тело
+  const body = buildBody(svg, mk, front, false);
+  body.forEach(s => s.el.setAttribute("class", hot.has(s.part) ? "an-hot" : "an-body"));
+  const head = mk("circle", {r: 9, class: "an-body-head"});
+  // гантели / грифы поверх тела
+  const tools = (A.tools || []).map(tl => {
+    const g = mk("g", {});
+    if (tl.t === "db") { mk("rect", {x:-9, y:-5, width:4, height:10, rx:1.5, class:"an-plate"}, g); mk("rect", {x:5, y:-5, width:4, height:10, rx:1.5, class:"an-plate"}, g); mk("line", {x1:-6, y1:0, x2:6, y2:0, "stroke-width":2.5, class:"an-bar"}, g); }
+    if (tl.t === "grip") mk("line", {x1:0, y1:-7, x2:0, y2:7, "stroke-width":3.5, "stroke-linecap":"round", class:"an-bar"}, g);
+    if (tl.t === "hbar") mk("line", {x1:-12, y1:0, x2:12, y2:0, "stroke-width":3.5, "stroke-linecap":"round", class:"an-bar"}, g);
+    return Object.assign({}, tl, {g});
+  });
+  // стрелка движения
+  if (!opts.mini && A.arrow) {
+    const a = J0[A.arrow], b = J1[A.arrow];
+    if (a && b) {
+      const mx = (a[0]+b[0])/2, my = (a[1]+b[1])/2, dx = b[0]-a[0], dy = b[1]-a[1], len = Math.hypot(dx, dy) || 1;
+      const bend = A.arrowBend != null ? A.arrowBend : .28, cx = mx - dy/len*len*bend, cy = my + dx/len*len*bend;
+      const off = A.arrowOff || [0,0];
+      mk("path", {d:`M${a[0]+off[0]},${a[1]+off[1]} Q${cx+off[0]},${cy+off[1]} ${b[0]+off[0]},${b[1]+off[1]}`, fill:"none", "stroke-width":2, "stroke-dasharray":"4 3", class:"an-arrow", "marker-end":`url(#${mid})`});
+    }
+  }
+  // подписи
+  if (!opts.mini) (A.labels || []).forEach(l => { const t = mk("text", {x:l[0], y:l[1], class:"an-label", "text-anchor": l[3] || "middle"}); t.textContent = l[2]; });
+  const inst = {svg, A, P0, P1, body, head, parts, tools, front, cap: opts.caption || null, eff: A.eff == null ? 1 : A.eff, start: performance.now() + (opts.delay || 0), el};
+  ANIM_LIVE.push(inst);
+  drawFrame(inst, 0);
+  if (!animLoop) animLoop = requestAnimationFrame(tick);
+  return inst;
+}
+function drawFrame(inst, t){
+  const q = lerpPose(inst.P0, inst.P1, t), J = solve(q);
+  inst.body.forEach(s => { const a = J[s.a], b = J[s.b]; if (!a || !b) { s.el.style.display = "none"; return; } s.el.setAttribute("x1", a[0]); s.el.setAttribute("y1", a[1]); s.el.setAttribute("x2", b[0]); s.el.setAttribute("y2", b[1]); });
+  inst.head.setAttribute("cx", J.H[0]); inst.head.setAttribute("cy", J.H[1]);
+  inst.parts.forEach(p => {
+    if (p.t === "line") { const a = pt(p.a, J), b = pt(p.b, J); p.el.setAttribute("x1", a[0]); p.el.setAttribute("y1", a[1]); p.el.setAttribute("x2", b[0]); p.el.setAttribute("y2", b[1]); }
+    if (p.t === "circ") { const c = pt(p.at, J); p.el.setAttribute("cx", c[0]); p.el.setAttribute("cy", c[1]); }
+    if (p.t === "stack") p.el.setAttribute("transform", `translate(0,${p.y0 + (p.y1 - p.y0)*t})`);
+  });
+  inst.tools.forEach(tl => { const c = J[tl.at]; if (c) tl.g.setAttribute("transform", `translate(${c[0]},${c[1]})${tl.rot ? ` rotate(${tl.rot})` : ""}`); });
+}
+function tick(now){
+  for (let i = ANIM_LIVE.length - 1; i >= 0; i--) {
+    const inst = ANIM_LIVE[i];
+    if (!inst.el.isConnected) { ANIM_LIVE.splice(i, 1); continue; }
+    if (now < inst.start) continue;
+    const ph = phaseAt(now - inst.start, inst.eff);
+    drawFrame(inst, ph.t);
+    if (inst.cap) {
+      const txt = ph.effort ? (inst.A.capUp || "Усилие · выдох") : (inst.A.capDn || "Медленно назад · вдох");
+      if (inst.cap.dataset.txt !== txt) { inst.cap.dataset.txt = txt; inst.cap.textContent = txt; inst.cap.classList.toggle("up", ph.effort); }
+    }
+  }
+  animLoop = ANIM_LIVE.length ? requestAnimationFrame(tick) : null;
+}
+/* ================= АНИМАЦИИ УПРАЖНЕНИЙ =================
+   p0 — старт, p1 — вторая крайняя точка. eff:1 — сначала усилие (p0→p1), eff:0 — сначала медленно вниз.
+   hot — что подсвечено: arm, leg, tor, shl (плечи спереди). arrow — за каким суставом рисовать стрелку. */
+const STAND = {root:"F", at:[92,136], sh:90, th:90, tor:-90, ft:0};
+const CURL = Object.assign({}, STAND, {ua:92, fa:88});
+const LOWPULLEY = {rects:[{x:148, y:30, width:12, height:110}], parts:[{t:"line", a:[150,128], b:"W", w:1.5, c:"c"}]};
+
+const ANIMS = {
+  /* ---------- РУКИ ---------- */
+  curl:{p0:CURL, p1:{fa:-62}, tools:[{t:"db", at:"W"}], hot:["arm"], arrow:"W", labels:[[150,40,"гантели"]]},
+  hammer:{p0:CURL, p1:{fa:-62}, tools:[{t:"db", at:"W", rot:90}], hot:["arm"], arrow:"W", labels:[[150,40,"хват «молоток»"]]},
+  cablecurl:Object.assign({p0:CURL, p1:{fa:-62}, tools:[{t:"grip", at:"W"}], hot:["arm"], arrow:"W", labels:[[154,22,"нижний блок"]]}, LOWPULLEY),
+  ropehammer:Object.assign({p0:CURL, p1:{fa:-62}, tools:[{t:"grip", at:"W"}], hot:["arm"], arrow:"W", labels:[[154,22,"канат"]]}, LOWPULLEY),
+  preacher:{p0:{root:"P", at:[66,104], tor:-75, ua:40, fa:50, th:0, sh:90, ft:0}, p1:{fa:-100},
+    rects:[{x:50,y:108,width:36,height:7},{x:64,y:115,width:6,height:25}],
+    parts:[{t:"line", a:[81,70], b:[105,90], w:10, c:"pad"},{t:"line", a:[105,92], b:[114,140], w:5}],
+    tools:[{t:"grip", at:"W"}], hot:["arm"], arrow:"W", labels:[[140,78,"подушка"],[40,100,"сиденье"]]},
+  conccurl:{p0:{root:"P", at:[70,104], tor:-60, ua:80, fa:95, th:0, sh:90, ft:0}, p1:{fa:-70},
+    rects:[{x:46,y:108,width:46,height:7},{x:52,y:115,width:5,height:25},{x:82,y:115,width:5,height:25}],
+    tools:[{t:"db", at:"W"}], hot:["arm"], arrow:"W", labels:[[150,60,"локоть на бедре"]]},
+  triceps:{p0:Object.assign({}, STAND, {at:[84,136], tor:-85, ua:96, fa:-25}), p1:{fa:88},
+    rects:[{x:136,y:4,width:12,height:136}], parts:[{t:"line", a:[138,10], b:"W", w:1.5, c:"c"}],
+    tools:[{t:"grip", at:"W"}], hot:["arm"], arrow:"W", labels:[[170,60,"верхний"],[170,71,"блок"]]},
+  french:{p0:{root:"P", at:[86,104], tor:-90, ua:-95, fa:115, th:0, sh:90, ft:0}, p1:{fa:-92},
+    rects:[{x:62,y:108,width:44,height:7},{x:62,y:48,width:7,height:62},{x:80,y:115,width:6,height:25}],
+    tools:[{t:"db", at:"W", rot:90}], hot:["arm"], arrow:"W", labels:[[150,40,"1 гантель"],[150,51,"двумя руками"]]},
+  assistdip:{vb:"0 -12 200 162", eff:0,
+    p0:{root:"W", at:[104,62], fa:90, ua:90, tor:-95, th:95, sh:178, ft:180},
+    p1:{fa:85, ua:-160, tor:-78, th:98, sh:178},
+    rects:[{x:93,y:-12,width:6,height:152},{x:150,y:-4,width:30,height:144}],
+    parts:[{t:"line", a:[94,62], b:[116,62], w:6},{t:"line", a:["K",8,8], b:["F",-6,8], w:7},{t:"stack", x:156, y0:100, y1:82, n:4}],
+    hot:["arm","tor"], arrow:"S", capUp:"Выжимай вверх · выдох", capDn:"Медленно вниз · вдох",
+    labels:[[60,50,"ручки"],[44,128,"платформа"],[165,-6,"противовес"]]},
+  closepush:{eff:0, p0:{root:"W", at:[128,136], fa:90, ua:90, tor:-20, th:162, sh:162, ft:100},
+    p1:{fa:60, ua:175, tor:-8, th:172, sh:172}, hot:["arm"], arrow:"S", capUp:"Выжимай вверх · выдох", capDn:"Медленно вниз · вдох",
+    labels:[[150,40,"локти вдоль тела"]]},
+
+  /* ---------- НОГИ ---------- */
+  hack:{eff:0, p0:{root:"F", at:[114,134], sh:92, th:88, tor:-102, ua:100, fa:-70, ft:-12},
+    p1:{sh:118, th:15, tor:-112},
+    rects:[], parts:[{t:"line", a:[60,128], b:[112,20], w:4},{t:"line", a:["P",-9,3], b:["S",-9,-2], w:9, c:"pad"},{t:"circ", at:["S",3,-3], r:5},{t:"line", a:[100,142], b:[146,128], w:6}],
+    hot:["leg"], arrow:"P", capUp:"Вставай через пятки · выдох", capDn:"Медленно вниз · вдох",
+    labels:[[44,40,"спинка едет"],[44,51,"по рельсам"],[160,120,"платформа"]]},
+  legpress:{p0:{root:"P", at:[72,112], tor:-123, ua:66, fa:21, th:-69, sh:18, ft:-100}, p1:{th:-27, sh:-27, ft:-117},
+    rects:[{x:76,y:118,width:6,height:22}],
+    parts:[{t:"line", a:[30,66], b:[64,118], w:9, c:"pad"},{t:"line", a:[64,118], b:[96,118], w:7},{t:"line", a:[100,100], b:[176,60], w:4},{t:"line", a:[170,63], b:[170,140], w:4},
+      {t:"line", a:["F",-6,-15], b:["F",7,11], w:7},{t:"line", a:["F",12,-16], b:["F",20,0], w:9, c:"plate"}],
+    hot:["leg"], arrow:"K", capUp:"Выжимай платформу · выдох", capDn:"Медленно сгибай · вдох",
+    labels:[[150,40,"блины"],[30,100,"спинка"]]},
+  calfpress:{p0:{root:"P", at:[72,112], tor:-123, ua:66, fa:21, th:-27, sh:-27, ft:-128}, p1:{ft:-78},
+    rects:[{x:76,y:118,width:6,height:22}],
+    parts:[{t:"line", a:[30,66], b:[64,118], w:9, c:"pad"},{t:"line", a:[64,118], b:[96,118], w:7},{t:"line", a:[100,100], b:[176,60], w:4},{t:"line", a:[170,63], b:[170,140], w:4},
+      {t:"line", a:["T",-8,-12], b:["T",6,10], w:7}],
+    hot:["leg"], arrow:"T", capUp:"Толкай носками · выдох", capDn:"Медленно опускай пятки · вдох",
+    labels:[[150,40,"только носки"],[150,51,"на платформе"]]},
+  legext:{p0:{root:"P", at:[72,106], tor:-95, ua:95, fa:40, th:-2, sh:95, ft:0}, p1:{sh:-5, ft:-95},
+    rects:[{x:50,y:109,width:52,height:7},{x:50,y:56,width:8,height:56},{x:100,y:104,width:6,height:36}],
+    parts:[{t:"circ", at:["F",0,0], r:6}], hot:["leg"], arrow:"F", capUp:"Разгибай ноги · выдох", capDn:"Медленно вниз · вдох",
+    labels:[[160,130,"валик на голенях"]]},
+  legcurl:{p0:{root:"P", at:[96,98], tor:180, hd:180, ua:100, fa:10, th:0, sh:2, ft:0}, p1:{sh:-105, ft:-20},
+    rects:[{x:32,y:104,width:116,height:8},{x:40,y:112,width:6,height:28},{x:134,y:112,width:6,height:28}],
+    parts:[{t:"circ", at:["F",0,-7], r:5}], hot:["leg"], arrow:"F", capUp:"Тяни валик к ягодицам · выдох", capDn:"Медленно разгибай · вдох",
+    labels:[[150,40,"валик у пяток"]]},
+  rdl:{eff:0, p0:Object.assign({}, STAND, {at:[100,136], ua:90, fa:90}), p1:{sh:96, th:72, tor:-22},
+    tools:[{t:"db", at:"W"}], hot:["leg","tor"], arrow:"S", capUp:"Таз вперёд, выпрямись · выдох", capDn:"Таз назад, спина прямая · вдох",
+    labels:[[46,40,"таз назад"]]},
+  calfstand:{p0:{root:"T", at:[114,128], ft:-30, sh:90, th:90, tor:-90, ua:90, fa:90}, p1:{ft:45},
+    rects:[{x:98,y:131,width:34,height:9}], tools:[{t:"db", at:"W"}], hot:["leg"], arrow:"F",
+    capUp:"Вверх на носки · выдох", capDn:"Медленно пятки вниз · вдох", labels:[[160,126,"ступенька"]]},
+  squat:{eff:0, p0:Object.assign({}, STAND, {at:[96,136], ua:70, fa:-120}), p1:{sh:118, th:12, tor:-68},
+    tools:[{t:"db", at:"W", rot:90}], hot:["leg"], arrow:"P", capUp:"Вставай через пятки · выдох", capDn:"Медленно вниз · вдох",
+    labels:[[150,40,"гантель у груди"]]},
+  lunge:{eff:0, p0:{root:"P", at:[100,72], tor:-90, th:90, sh:90, th2:90, sh2:90, ft:0, ft2:0, ua:90, fa:90},
+    p1:{at:[94,102], th:4, sh:90, th2:100, sh2:176, ft2:20},
+    tools:[{t:"db", at:"W"}], hot:["leg"], arrow:"P", capUp:"Оттолкнись и вернись · выдох", capDn:"Шаг и медленно вниз · вдох"},
+
+  /* ---------- ГРУДЬ И ПЛЕЧИ ---------- */
+  chestpress:{p0:{root:"P", at:[74,108], tor:-92, th:-6, sh:88, ft:0, ua:150, fa:10}, p1:{ua:5, fa:0},
+    rects:[{x:58,y:44,width:8,height:66},{x:58,y:110,width:40,height:7},{x:74,y:117,width:6,height:23},{x:150,y:8,width:10,height:132}],
+    parts:[{t:"line", a:[152,18], b:"W", w:4}], tools:[{t:"grip", at:"W"}], hot:["arm","tor"], arrow:"W",
+    capUp:"Выжимай вперёд · выдох", capDn:"Медленно к груди · вдох", labels:[[44,40,"спина"],[44,51,"прижата"]]},
+  dbpress:{p0:{root:"P", at:[112,106], tor:180, hd:180, th:10, sh:50, ft:0, ua:95, fa:-85}, p1:{ua:-88, fa:-90},
+    rects:[{x:40,y:112,width:90,height:7},{x:48,y:119,width:6,height:21},{x:116,y:119,width:6,height:21}],
+    tools:[{t:"db", at:"W"}], hot:["arm","tor"], arrow:"W", capUp:"Выжимай вверх · выдох", capDn:"Медленно к груди · вдох",
+    labels:[[150,40,"лопатки сведены"]]},
+  incline:{p0:{root:"P", at:[112,108], tor:-152, hd:-152, th:5, sh:55, ft:0, ua:100, fa:-80}, p1:{ua:-78, fa:-88},
+    rects:[{x:104,y:112,width:30,height:6},{x:114,y:118,width:6,height:22}],
+    parts:[{t:"line", a:[118,116], b:[62,86], w:9, c:"pad"},{t:"line", a:[70,92], b:[70,140], w:5}],
+    tools:[{t:"db", at:"W"}], hot:["arm","tor"], arrow:"W", capUp:"Выжимай вверх · выдох", capDn:"Медленно вниз · вдох",
+    labels:[[160,40,"наклон 30°"]]},
+  fly:{p0:{front:true, sit:true, at:[100,100], ex:24, ey:0, fa:-90}, p1:{ex:-9, ey:2, fa:-95},
+    rects:[{x:84,y:44,width:32,height:60},{x:76,y:100,width:48,height:8},{x:96,y:108,width:8,height:32}],
+    parts:[{t:"line", a:"EL", b:"WL", w:12, c:"pad"},{t:"line", a:"ER", b:"WR", w:12, c:"pad"}],
+    hot:["arm","tor"], arrow:"WL", capUp:"Своди руки · выдох", capDn:"Медленно разводи · вдох",
+    labels:[[30,30,"вид спереди"]]},
+  cablefly:{p0:{front:true, at:[100,72], ex:20, ey:-14, fa:-150}, p1:{ex:-2, ey:18, fa:70},
+    rects:[{x:0,y:4,width:10,height:136},{x:190,y:4,width:10,height:136}],
+    parts:[{t:"line", a:[10,10], b:"WL", w:1.5, c:"c"},{t:"line", a:[190,10], b:"WR", w:1.5, c:"c"}],
+    hot:["arm","tor"], arrow:"WL", capUp:"Своди вниз к животу · выдох", capDn:"Медленно разводи · вдох",
+    labels:[[40,150,"вид спереди"]]},
+  shoulderpress:{p0:{root:"P", at:[76,108], tor:-90, th:0, sh:90, ft:0, ua:110, fa:-75}, p1:{ua:-80, fa:-88},
+    rects:[{x:60,y:40,width:8,height:70},{x:60,y:110,width:40,height:7},{x:76,y:117,width:6,height:23},{x:138,y:10,width:8,height:130}],
+    parts:[{t:"line", a:[140,22], b:"W", w:4}], tools:[{t:"grip", at:"W"}], hot:["arm"], arrow:"W",
+    capUp:"Выжимай вверх · выдох", capDn:"Медленно к плечам · вдох"},
+  ohp:{p0:{root:"P", at:[78,108], tor:-90, th:0, sh:90, ft:0, ua:110, fa:-75}, p1:{ua:-80, fa:-88},
+    rects:[{x:62,y:40,width:8,height:70},{x:62,y:110,width:40,height:7},{x:78,y:117,width:6,height:23}],
+    tools:[{t:"db", at:"W"}], hot:["arm"], arrow:"W", capUp:"Выжимай вверх · выдох", capDn:"Медленно к ушам · вдох",
+    labels:[[150,60,"спина прижата"]]},
+  lateral:{p0:{front:true, at:[100,72], ex:4, ey:23, fa:95}, p1:{ex:23, ey:-1, fa:182},
+    tools:[{t:"db", at:"WL", rot:90},{t:"db", at:"WR", rot:90}], hot:["shl","arm"], arrow:"WL",
+    capUp:"Руки в стороны · выдох", capDn:"Медленно вниз · вдох", labels:[[40,150,"вид спереди"]]},
+
+  /* ---------- СПИНА ---------- */
+  latpull:{p0:{root:"P", at:[80,108], tor:-92, th:-4, sh:92, ft:0, ua:-84, fa:-92}, p1:{ua:118, fa:-62},
+    rects:[{x:60,y:0,width:120,height:5},{x:150,y:5,width:30,height:135},{x:62,y:110,width:40,height:7},{x:78,y:117,width:6,height:23},{x:100,y:92,width:22,height:6}],
+    parts:[{t:"line", a:[80,4], b:"W", w:1.5, c:"c"},{t:"stack", x:156, y0:112, y1:94, n:4}],
+    tools:[{t:"hbar", at:"W"}], hot:["arm","tor"], arrow:"W", capUp:"Тяни к груди локтями · выдох", capDn:"Медленно вверх · вдох",
+    labels:[[112,88,"валик"],[165,150,"груз"]]},
+  assistpull:{vb:"0 -14 200 164", p0:{root:"W", at:[108,-6], fa:-90, ua:-90, tor:-90, th:92, sh:180, ft:180},
+    p1:{fa:-40, ua:-175, tor:-95},
+    rects:[{x:86,y:-14,width:5,height:154},{x:88,y:-10,width:34,height:5},{x:150,y:-4,width:30,height:144}],
+    parts:[{t:"line", a:["K",8,8], b:["F",-6,8], w:7},{t:"stack", x:156, y0:82, y1:100, n:4}],
+    hot:["arm","tor"], arrow:"S", capUp:"Тянись грудью вверх · выдох", capDn:"Медленно вниз · вдох",
+    labels:[[40,120,"платформа"],[165,-8,"противовес"]]},
+  row:{p0:{root:"P", at:[66,114], tor:-72, th:-32, sh:32, ft:-60, ua:8, fa:4}, p1:{tor:-92, ua:150, fa:18},
+    rects:[{x:40,y:116,width:60,height:6},{x:46,y:122,width:5,height:18},{x:90,y:122,width:5,height:18},{x:156,y:40,width:12,height:100}],
+    parts:[{t:"line", a:[130,94], b:[130,130], w:6},{t:"line", a:[158,96], b:"W", w:1.5, c:"c"}],
+    tools:[{t:"grip", at:"W"}], hot:["arm","tor"], arrow:"W", capUp:"Тяни к животу, сведи лопатки · выдох", capDn:"Медленно вперёд · вдох",
+    labels:[[160,30,"блок"],[30,100,"спина прямая"]]},
+  hammerrow:{p0:{root:"P", at:[66,110], tor:-58, hd:-40, th:0, sh:90, ft:0, ua:40, fa:30}, p1:{ua:165, fa:15},
+    rects:[{x:48,y:112,width:36,height:6},{x:62,y:118,width:6,height:22},{x:150,y:24,width:8,height:116}],
+    parts:[{t:"line", a:[100,58], b:[106,90], w:9, c:"pad"},{t:"line", a:[152,34], b:"W", w:4}],
+    tools:[{t:"grip", at:"W"}], hot:["arm","tor"], arrow:"W", capUp:"Тяни к поясу · выдох", capDn:"Медленно вперёд · вдох",
+    labels:[[122,48,"упор"],[122,59,"для груди"]]},
+  dbrow:{p0:{root:"P", at:[78,74], tor:3, hd:8, th:88, sh:180, ft:180, th2:100, sh2:92, ft2:0, ua2:50, fa2:130, ua:90, fa:90},
+    p1:{ua:-150, fa:100},
+    rects:[{x:36,y:110,width:104,height:7},{x:42,y:117,width:6,height:23},{x:128,y:117,width:6,height:23}],
+    tools:[{t:"db", at:"W"}], hot:["arm","tor"], arrow:"W", capUp:"Тяни к поясу · выдох", capDn:"Медленно вниз · вдох",
+    labels:[[160,40,"спина ровная"]]},
+  facepull:{p0:Object.assign({}, STAND, {at:[78,136], tor:-96, ua:-8, fa:-6}), p1:{ua:-165, fa:-20},
+    rects:[{x:176,y:4,width:12,height:136}], parts:[{t:"line", a:[178,24], b:"W", w:1.5, c:"c"}],
+    tools:[{t:"grip", at:"W"}], hot:["arm","tor"], arrow:"W", capUp:"Канат к лицу, локти высоко · выдох", capDn:"Медленно вперёд · вдох",
+    labels:[[150,60,"блок на уровне лица"]]},
+  reversefly:{p0:Object.assign({}, STAND, {at:[96,136], sh:95, th:75, tor:-12, hd:10, ua:90, fa:92}), p1:{uas:.35, fas:.35, fa:90},
+    tools:[{t:"db", at:"W"}], hot:["arm","tor"], arrow:"W", capUp:"Руки в стороны · выдох", capDn:"Медленно вниз · вдох",
+    labels:[[46,40,"руки в стороны,"],[46,51,"к тебе и от тебя"]]},
+  hyper:{p0:{root:"P", at:[100,78], th:176, sh:178, ft:90, tor:75, hd:80, ua:-135, fa:45}, p1:{tor:-5, hd:-5, ua:145, fa:-35},
+    rects:[{x:97,y:88,width:6,height:52},{x:33,y:82,width:5,height:58}],
+    parts:[{t:"line", a:[92,85], b:[110,85], w:9, c:"pad"},{t:"circ", at:[36,76], r:6}],
+    hot:["tor","leg"], arrow:"S", capUp:"Поднимись до прямой линии · выдох", capDn:"Медленно вниз · вдох",
+    labels:[[156,130,"до прямой линии"]]},
+
+  /* ---------- ПРЕСС ---------- */
+  kneeraise:{p0:{root:"P", at:[100,72], tor:-90, ua:90, fa:0, th:92, sh:92, ft:0}, p1:{th:-12, sh:85},
+    rects:[{x:84,y:18,width:8,height:122},{x:96,y:60,width:34,height:6},{x:130,y:60,width:5,height:80}],
+    hot:["tor"], arrow:"K", capUp:"Колени к груди · выдох", capDn:"Медленно вниз · вдох",
+    labels:[[60,40,"спинка"],[160,52,"упор на локти"]]},
+  hangknee:{vb:"0 -16 200 166", p0:{root:"W", at:[100,-10], fa:-90, ua:-90, tor:-90, th:92, sh:125, ft:0}, p1:{th:-10, sh:88},
+    rects:[{x:70,y:-15,width:60,height:5}], hot:["tor"], arrow:"K", capUp:"Колени к груди · выдох", capDn:"Медленно вниз · вдох",
+    labels:[[160,10,"турник"]]},
+  cablecrunch:{p0:{root:"P", at:[84,104], th:90, sh:180, ft:180, tor:-80, hd:-80, ua:80, fa:-75}, p1:{tor:-20, hd:5, ua:120, fa:-45},
+    rects:[{x:112,y:0,width:58,height:5},{x:160,y:5,width:10,height:135}],
+    parts:[{t:"line", a:[120,4], b:"W", w:1.5, c:"c"}], tools:[{t:"grip", at:"W"}], hot:["tor"], arrow:"S",
+    capUp:"Скручивайся вниз · выдох", capDn:"Медленно вверх · вдох", labels:[[40,40,"на коленях"]]},
+
+  /* ---------- ДОМА ---------- */
+  h_squat:{eff:0, p0:Object.assign({}, STAND, {at:[96,136], ua:0, fa:0}), p1:{sh:118, th:12, tor:-68, ua:-8, fa:-8},
+    hot:["leg"], arrow:"P", capUp:"Вставай через пятки · выдох", capDn:"Медленно вниз · вдох"},
+  h_lunge:{eff:0, p0:{root:"P", at:[100,72], tor:-90, th:90, sh:90, th2:90, sh2:90, ft:0, ft2:0, ua:90, fa:90},
+    p1:{at:[94,102], th:4, sh:90, th2:100, sh2:176, ft2:20}, hot:["leg"], arrow:"P", capUp:"Оттолкнись и вернись · выдох", capDn:"Шаг и медленно вниз · вдох"},
+  h_bridge:{p0:{root:"F", at:[120,136], ft:0, sh:63, th:-38, tor:172, hd:172, ua:10, fa:0}, p1:{sh:70, th:0, tor:155, hd:165, ua:20, fa:4},
+    hot:["leg"], arrow:"P", capUp:"Таз вверх, сожми ягодицы · выдох", capDn:"Медленно вниз · вдох"},
+  h_superman:{p0:{root:"P", at:[100,128], tor:180, hd:180, th:0, sh:0, ft:0, ua:180, fa:180}, p1:{tor:188, hd:192, ua:196, fa:198, th:-6, sh:-8},
+    hot:["tor","leg"], arrow:"W", capUp:"Подними руки и ноги · выдох", capDn:"Медленно опусти · вдох"},
+  h_plank:{p0:{root:"F", at:[40,132], sh:168, th:168, tor:-12, hd:-12, ua:90, fa:0, ft:100}, p1:{tor:-13},
+    hot:["tor"], capUp:"Держи · дыши ровно", capDn:"Держи · пресс напряжён"}
+};
+ANIMS.h_push = Object.assign({}, ANIMS.closepush, {hot:["arm","tor"], labels:[]});
+/* ================= КАРТА МЫШЦ =================
+   Рисуем левую половину тела, правую получаем зеркалом. */
+const FRONT = [
+  ["delts","M40,44 C33,44 28,49 27,57 C27,62 29,66 31,68 C34,62 38,57 43,54 C44,50 43,46 40,44Z"],
+  ["chest","M44,46 C50,44 56,44 59,45 L59,64 C54,67 47,67 42,63 C40,60 40,52 44,46Z"],
+  ["biceps","M28,71 C26,77 26,86 28,94 C31,96 35,95 37,92 C38,84 37,76 34,70 C32,68 29,68 28,71Z"],
+  ["forearms","M27,98 C25,106 24,116 24,126 C26,128 29,128 31,126 C33,116 35,106 36,97 C33,95 29,95 27,98Z"],
+  ["abs","M50,68 L59,68 L59,104 C55,106 51,104 50,100 Z"],
+  ["obliques","M42,68 C46,68 48,70 49,72 L49,100 C46,98 43,92 42,84 C41,78 41,72 42,68Z"],
+  ["quads","M44,111 C40,121 39,135 41,150 C43,158 48,160 52,156 C56,146 58,130 58,116 C56,110 50,107 44,111Z"],
+  ["calves","M43,167 C41,179 42,192 44,204 C46,206 49,206 50,204 C52,192 53,179 51,167 C49,164 45,164 43,167Z"]
+];
+const BACK = [
+  ["traps","M60,32 C55,36 48,40 41,44 C46,47 52,51 56,58 L60,64 Z"],
+  ["delts","M40,44 C33,44 28,49 27,57 C27,62 29,66 31,68 C34,62 38,57 43,54 C44,50 43,46 40,44Z"],
+  ["lats","M43,57 C45,66 47,79 52,91 C55,95 58,95 59,93 L59,68 C55,62 50,59 43,57Z"],
+  ["lowerback","M52,95 L59,96 L59,108 L53,106 Z"],
+  ["triceps","M28,71 C26,77 26,86 28,94 C31,96 35,95 37,92 C38,84 37,76 34,70 C32,68 29,68 28,71Z"],
+  ["forearms","M27,98 C25,106 24,116 24,126 C26,128 29,128 31,126 C33,116 35,106 36,97 C33,95 29,95 27,98Z"],
+  ["glutes","M45,109 C50,107 56,109 59,111 L59,129 C54,133 46,131 43,125 C42,119 42,113 45,109Z"],
+  ["hamstrings","M44,134 C42,144 43,155 46,162 C50,164 54,162 56,158 C58,148 58,139 57,134 C52,136 48,136 44,134Z"],
+  ["calves","M43,168 C40,177 41,189 45,199 C48,201 51,200 52,197 C54,187 54,177 51,168 C49,165 45,165 43,168Z"]
+];
+const BASE = `<ellipse class="mb" cx="60" cy="18" rx="11" ry="13"/><rect class="mb" x="55" y="30" width="10" height="10" rx="3"/>
+  <ellipse class="mb" cx="26" cy="134" rx="4" ry="6"/><ellipse class="mb" cx="94" cy="134" rx="4" ry="6"/>
+  <ellipse class="mb" cx="47" cy="212" rx="6" ry="3.5"/><ellipse class="mb" cx="73" cy="212" rx="6" ry="3.5"/>`;
+function cls(k, prim, sec){ return prim.includes(k) ? "mp" : sec.includes(k) ? "ms" : "mb"; }
+function half(shapes, prim, sec, front){
+  let h = shapes.map(([k,d]) => `<path class="${cls(k,prim,sec)}" d="${d}"/>`).join("");
+  if (front) h += `<path class="sep" d="M50,79 H59 M50,90 H59"/>`;
+  return h;
+}
+function figure(shapes, prim, sec, front){
+  const h = half(shapes, prim, sec, front);
+  return `${BASE}<g>${h}</g><g transform="translate(120,0) scale(-1,1)">${h}</g>${front ? '<path class="sep" d="M60,46 V104"/>' : '<path class="sep" d="M60,64 V108"/>'}`;
+}
+function bodyMap(prim, sec){
+  return `<svg viewBox="0 0 250 232" aria-hidden="true">
+    <g>${figure(FRONT, prim, sec, true)}</g>
+    <g transform="translate(130,0)">${figure(BACK, prim, sec, false)}</g>
+    <text x="60" y="229" text-anchor="middle">СПЕРЕДИ</text><text x="190" y="229" text-anchor="middle">СЗАДИ</text></svg>`;
+}
+function miniMap(prim, sec){
+  const fk = FRONT.map(x=>x[0]), bk = BACK.map(x=>x[0]);
+  const fs = prim.filter(m => fk.includes(m) && !["delts","forearms","calves"].includes(m)).length;
+  const bs = prim.filter(m => bk.includes(m) && !["delts","forearms","calves"].includes(m)).length;
+  const front = fs >= bs;
+  return `<svg viewBox="16 0 88 220" aria-hidden="true">${figure(front ? FRONT : BACK, prim, sec, front)}</svg>`;
+}
+
+/* ================= ХРАНЕНИЕ ================= */
+const LS_STATE = "tima-gym-state-v1", LS_DRAFT = "tima-gym-draft-v3", LS_GUIDE = "tima-gym-guide-v3", THEME_KEY = "tima-gym-theme";
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } };
+const lsSet = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){alert("Не удалось сохранить данные. Сделай резервную копию.");throw e} };
+function normalize(s){ s = s || {}; if (!s.weights) s.weights = {}; if (!Array.isArray(s.history)) s.history = []; if (!s.rest) s.rest = 90; if (!s.updatedAt) s.updatedAt = 0; return s; }
+let state = normalize(lsGet(LS_STATE));
+const emptyDraft = w => ({w, sets:{}, kg:{}, easy:{}, swap:{}});
+const $ = id => document.getElementById(id);
+const routine={pa:['legpress','row','chestpress','legcurl','preacher','triceps','pallof'],pb:['legpress','latpull','chestpress','legcurl','hammer','triceps','pallof']};
+const titles=['Техника','Объём','Сила'];
+const initPlan=()=>{
+ EX.pallof={name:'Жим Паллофа стоя',eq:'Кроссовер',kg:true,prim:['abs'],sec:['obliques'],pos:'Ручка у груди. Встань боком к блоку, ноги чуть шире таза.',move:'Выпрями руки перед собой, задержись секунду и верни. Повтори другим боком.',cues:['Ручка на уровне груди','Таз смотрит вперёд','Выдох при выжимании'],bad:['Поворачиваться вслед за тросом','Прогибаться в пояснице'],alt:'absSeat'};
+ EX.absSeat={name:'Скручивание сидя',eq:'Тренажёр для пресса',kg:true,prim:['abs'],sec:[],pos:'Сядь, поставь стопы на опоры. Настрой подушки по росту.',move:'Плавно сблизь рёбра и таз на выдохе, медленно вернись.',cues:['Таз на сиденье','Шея расслаблена','Небольшая амплитуда'],bad:['Тянуть руками','Резко разгибаться']};
+ EX.barPush={...EX.triceps,name:'Разгибание рук с прямой рукоятью',pos:'Верхний блок, прямая ручка. Хват сверху на ширине плеч.',move:'Прижми локти к бокам. Разогни руки вниз, плавно верни до прямого угла.',cues:['Плечи опущены','Кисти прямо','Выдох вниз'],alt:null};
+ ANIMS.pallof={p0:{...STAND,ua:110,fa:-65},p1:{ua:6,fa:6},tools:[{t:'grip',at:'W'}],hot:['arm','tor'],arrow:'W',labels:[[158,22,'блок сбоку']]};
+ ANIMS.absSeat={p0:{root:'P',at:[80,99],th:0,sh:90,ft:0,tor:-90,hd:-90,ua:85,fa:-65},p1:{tor:-66,hd:-54,ua:60,fa:-82},rects:[{x:60,y:103,width:56,height:7},{x:75,y:110,width:9,height:32}],hot:['tor'],arrow:'S'};
+ ANIMS.barPush=ANIMS.triceps;
+ Object.entries({triceps:'barPush',legpress:'squat',row:'hammerrow',latpull:'hammerrow',preacher:'curl',legcurl:'rdl',chestpress:'dbpress'}).forEach(([k,v])=>EX[k].alt=v);
+ for(const id of new Set(Object.values(routine).flat().flatMap(k=>[k,EX[k].alt]))){
+ EX[id].start=id==='squat'?'без гантели':id==='rdl'?'без веса с тренером':EX[id].eq.includes('Гантел')?'1 кг в каждой руке':id==='legpress'?'минимум с инструктором, без добавочных дисков':'минимальная нагрузка';
+ }
+};
+function dose(n,i){
+ const light=n%4===0, big=i<3;
+ const sets=light?1:n===1?1:n>=5&&big?3:2;
+ const reps=light?'10':n>=9&&big?'8–10':n<=4?'10–12':big?'10–12':'10–15';
+ return [sets,sets+' × '+reps+' · '+(big?120:90)+' с'];
+}
+function configure(n){
+ for(const [w,arr] of Object.entries(routine)){
+ const letter=w==='pa'?'А':'Б';
+ WORKOUTS[w]={name:'Всё тело · '+letter,letter,emoji:letter,time:n%4===0||n===1?'30–45 мин':'45–70 мин',focus:['biceps','triceps','quads','chest','lats'],desc:'Неделя '+n+' · '+(n%4===0?'Разгрузка. Снизь вес на 10–20% или оставь минимум.':'Оставляй 2–3 повтора в запасе.')+' Паллоф — повторы на каждую сторону. Гантели записывай за одну.',cool:'Спокойно походи и восстанови дыхание.',items:arr.map((id,i)=>[id,...dose(n,i)])};
+ }
+}
+function cycle(){
+ const day=state.begin?1+daysAgo(state.begin):0;
+ const n=Math.max(1,Math.min(12,Math.ceil(day/7)));
+ const lifts=state.history.filter(h=>h.w!=='stretch');
+ const sessions=lifts.filter(h=>routine[h.w]&&Date.parse(h.date)>=Date.parse(state.begin));
+ const counts=Array(12).fill(0);
+ sessions.forEach(h=>{let i=Math.floor((daysAgo(state.begin)-daysAgo(h.date))/7);if(i>=0&&i<12)counts[i]++});
+ const next=sessions.at(-1)?.w==='pa'?'pb':'pa';
+ const times=lifts.map(h=>Date.parse(h.date)).filter(Number.isFinite).sort((a,b)=>b-a);
+ const until=Math.max((times[0]||0)+2*DAY,(times[2]||0)+7*DAY);
+ return {day,n,next,counts,sessions,until,wait:until>Date.now()};
+}
+function dashboard(){
+ const {day,n,next,wait,until,counts}=cycle();
+ configure(n);
+ $('day').textContent=day>84?'Курс завершён':day?'День '+day+' из 84':'12 недель силы';
+ $('weekLbl').textContent='Неделя '+n+' / 12 · Этап '+Math.ceil(n/4)+' · '+titles[Math.floor((n-1)/4)]+(n%4===0?' · РАЗГРУЗКА':'');
+ $('meter').style.width=Math.min(100,100*day/84)+'%';
+ $('recBtn').innerHTML='<div class="em">'+WORKOUTS[next].letter+'</div><div><small>'+(day>84?'Итоги':wait?'Восстановление':day?'Сегодня · '+counts[n-1]+' из 2 сделано':'Начать курс')+'</small><b>'+(day>84?'Открыть прогресс':WORKOUTS[next].name)+'</b><span>'+(wait?'Можно с '+new Date(until).toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'7 упражнений · '+WORKOUTS[next].time)+'</span></div><div class="go">›</div>';
+ $('recWhy').textContent=wait?'Сегодня отдых. Между занятиями 48 ч, максимум три за 7 дней.':'Чередуй А и Б дважды в неделю. Третья — по самочувствию. Пропуски не отрабатывай.';
+ $('recBtn').onclick=()=>{
+ const c=cycle();
+ if(c.day>84)return $('navProgress').click();
+ if(c.wait){dashboard();return}
+ if(!state.begin)return ask('Начать 84 дня?','Сегодня будет первым днём. История сохранится.','Начать',()=>{state.begin=new Date().toISOString();save();renderMenu();openWorkout(c.next)});
+ openWorkout(c.next);
+ };
+ $('check').textContent=day&&day<=84&&!state.checks?.[n]?'Заполнить чек-ин недели →':'Замеры и достижения →';
+ $('overview').innerHTML=Array.from({length:12},(_,i)=>'<p class="'+(n===i+1?'current':'')+'">'+(i+1)+' · '+((i+1)%4?'':'Разгрузка · ')+dose(i+1,0)[1]+' / '+dose(i+1,4)[1]+'</p>').join('');
+ $('preview').innerHTML=Object.entries(routine).map(([w,ids])=>'<h3>'+WORKOUTS[w].name+'</h3>'+ids.map((id,i)=>'<button onclick="openExercise(exObj(\''+w+'\','+i+'))">'+EX[id].name+' ›</button>').join('')).join('');
+}
+function advice(id,n,sets){
+ const rows=state.history.filter(h=>routine[h.w]&&h.ex[id]?.kg>0&&Date.parse(h.date)>=Date.parse(state.begin));
+ const last=rows.at(-1);
+ if(!last)return 'Пробный подход с минимальной нагрузкой. Проверь настройку с тренером.';
+ const kg=+last.ex[id].kg;
+ if(daysAgo(last.date)>7)return 'Был перерыв. Начни легче прошлых '+kg+' кг, с инструктором.';
+ if(n%4===0)return 'Разгрузка · около '+Math.round(kg*.85*10)/10+' кг или минимум. Не повышай.';
+ const same=rows.slice(-2);
+ const phase=h=>Math.floor((daysAgo(state.begin)-daysAgo(h.date))/7)+1;
+ const up=same.length===2&&same.every(h=>phase(h)>=n-n%4+1&&h.ex[id].easy&&h.ex[id].sets>=sets&&+h.ex[id].kg===kg)&&daysAgo(last.date)<=7;
+ const step=kg>=20?2:kg>=10?1:0;
+ if(up&&step&&state.checks?.[n]?.mood!=='Устал'&&state.checks?.[n]?.mood!=='Плохо')return 'С тренером попробуй '+(kg+step)+' кг. Если шаг больше или техника хуже, оставь '+kg+'.';
+ return 'Ориентир '+kg+' кг, если техника уверенная. '+(up?'Нужен шаг до 10% с тренером.':'Добавляй по повтору до верхней границы.');
+}
+function graph(label,points,unit){
+ let data=points.filter(p=>p[1]>0);
+ if(!data.length)return '<div class="card panel">'+label+' · пока нет замеров</div>';
+ let nums=data.map(p=>+p[1]),min=Math.min(...nums),max=Math.max(...nums);
+ const date=d=>new Date(d).toLocaleDateString('ru',{month:'short',day:'numeric'});
+ let xy=nums.map((v,i)=>[8+284*i/Math.max(1,nums.length-1),max===min?42:74-64*(v-min)/(max-min)]);
+ return '<div class="card panel"><b>'+label+' · '+nums.at(-1)+' '+unit+'</b><svg viewBox="0 0 300 86" style="width:100%"><path d="M8 10H292M8 42H292M8 74H292" stroke="var(--stroke)"/><polyline points="'+xy.join(' ')+'" fill="none" stroke="var(--accent)" stroke-width="3"/>'+xy.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--accent)"/>').join('')+'</svg><small>'+date(data[0][0])+' · '+nums[0]+' → '+date(data.at(-1)[0])+' · '+nums.at(-1)+'</small><details><summary>Все записи</summary>'+data.map(([d,v])=>date(d)+' · '+Number(v)+' '+unit).join('<br>')+'</details></div>';
+}
+function progress(){
+ const {day,n,sessions,counts}=cycle(),checks=state.checks||{},list=Object.values(checks);
+ $('survey').hidden=!day||day>84;
+ $('surveyTitle').textContent='Чек-ин · неделя '+n;
+ for(const k of ['bodyKg','sleepHours','mood','armCm'])$(k).value=checks[n]?.[k]||'';
+ $('metrics').innerHTML=graph('Вес тела',list.map(x=>[x.date,x.bodyKg]),'кг')+graph('Рука',list.map(x=>[x.date,x.armCm]),'см');
+ const ids=[...new Set([...Object.values(routine).flat(),...state.history.flatMap(h=>Object.keys(h.ex||{}))])].filter(id=>EX[id]?.kg);
+ const sel=$('lift'),prev=sel.value;
+ sel.replaceChildren(...ids.map(id=>new Option(EX[id].name,id)));
+ if(ids.includes(prev))sel.value=prev;
+ sel.onchange=()=>$('liftPlot').innerHTML=graph('Рабочий вес',state.history.map(h=>[h.date,h.ex?.[sel.value]?.kg]),'кг');
+ sel.onchange();
+ const gain=ids.some(id=>{const a=sessions.map(h=>h.ex[id]?.kg).filter(x=>x>0);return Math.max(...a)>=Number(a[0])+5});
+ $('awards').innerHTML=[['Первая неделя · 2 занятия',counts[0]>=2],['10 тренировок',sessions.length>=10],['Месяц · 4 недели по 2+ занятия',counts.some((_,i)=>i>=3&&counts.slice(i-3,i+1).every(v=>v>=2))],['+5 кг в упражнении',gain]].map(([l,b])=>'<p class="'+(b?'current':'')+'">'+(b?'✓ ':'○ ')+l+'</p>').join('');
+ $('log').textContent=Object.entries(checks).map(([k,x])=>'Нед. '+k+' · сон '+x.sleepHours+' ч · '+x.mood).join('\n');
+}
+$('survey').onsubmit=e=>{
+ e.preventDefault();const {day,n}=cycle();if(!day||day>84)return;
+ const item=Object.fromEntries(new FormData(e.target));item.date=new Date().toISOString();
+ (state.checks??={})[n]=item;save();progress();renderMenu();toast('Замеры сохранены');
+};
+$('check').onclick=()=>$('navProgress').click();
+initPlan();configure(1);
+
+let draft = lsGet(LS_DRAFT); if (!draft || (draft.w && !WORKOUTS[draft.w])) draft = emptyDraft(null);
+function save(){ state.updatedAt = Date.now(); lsSet(LS_STATE, state); }
+const saveDraft = () => lsSet(LS_DRAFT, draft);
+
+/* ================= ПОМОЩНИКИ ================= */
+const DAY = 864e5;
+const dayStart = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const daysAgo = iso => Math.round((dayStart(new Date()) - dayStart(new Date(iso))) / DAY);
+const wInfo = w => WORKOUTS[w] || LEGACY_W[w] || {name:w, letter:"•"};
+const exName = id => (EX[id] && EX[id].name) || LEGACY_EX[id] || id;
+const LEGACY_MAP = {A:"full1", B:"full2"};
+function lastDone(w){
+  for (let i = state.history.length-1; i >= 0; i--) { const x = state.history[i]; if (x.w === w || LEGACY_MAP[x.w] === w) return x.date; }
+  return null;
+}
+function agoText(iso){
+  if (!iso) return "ещё не делал";
+  const d = daysAgo(iso);
+  return d === 0 ? "сегодня" : d === 1 ? "вчера" : `${d} ${plural(d,"день","дня","дней")} назад`;
+}
+function plural(n, a, b, c){ const m10 = n%10, m100 = n%100; return m10===1&&m100!==11 ? a : m10>=2&&m10<=4&&(m100<10||m100>=20) ? b : c; }
+function recentMuscles(maxDays){
+  const set = new Set();
+  state.history.forEach(x => { if (daysAgo(x.date) <= maxDays) Object.keys(x.ex||{}).forEach(id => { (EX[id] ? EX[id].prim : []).forEach(m => set.add(m)); }); });
+  return set;
+}
+function exObj(w, i){
+  const [id, sets, plan] = WORKOUTS[w].items[i];
+  const base = Object.assign({id, sets, plan}, EX[id]);
+  if (base.alt && EX[base.alt]) base.altObj = Object.assign({id:base.alt, sets, plan}, EX[base.alt]);
+  return base;
+}
+const activeOf = (ex) => (draft.swap[ex.id] && ex.altObj) ? ex.altObj : ex;
+
+/* ================= МЕНЮ ================= */
+const PRIORITY = ["arms","back","legs","chest","full1","full2"];
+function recommend(){
+  if (state.history.some(x => daysAgo(x.date) === 0 && x.w !== "stretch")) return {w:"stretch", why:"Сегодня ты уже тренировался. Если хочется ещё — только лёгкая растяжка."};
+  const recent = recentMuscles(1);
+  let best = null;
+  PRIORITY.forEach(w => {
+    const last = lastDone(w), gap = last ? daysAgo(last) : 999;
+    const overlap = WORKOUTS[w].focus.filter(m => recent.has(m)).length;
+    const score = gap - overlap * 50 - (w.startsWith("full") ? 1 : 0);
+    if (!best || score > best.score) best = {w, score, gap, overlap};
+  });
+  const W = WORKOUTS[best.w];
+  const why = best.gap === 999 ? `${W.name} ты ещё не делал по новой программе.` :
+    `${W.name} — ${agoText(lastDone(best.w))}, дольше всего из всех групп.`;
+  return {w:best.w, why: why + (recent.size ? " Мышцы, которые работали вчера, не трогаем." : "")};
+}
+function weekStreak(){
+  const mondayOf = d => { const x = dayStart(d); x.setDate(x.getDate() - (x.getDay()+6)%7); return x.getTime(); };
+  const weeks = new Set(state.history.filter(x => x.w !== "stretch" && x.w !== "S").map(x => mondayOf(new Date(x.date))));
+  let wk = mondayOf(new Date()); if (!weeks.has(wk)) wk -= 7*DAY;
+  let n = 0; while (weeks.has(wk)) { n++; wk -= 7*DAY; } return n;
+}
+function weekCount(){
+  const now = new Date(), monday = dayStart(now); monday.setDate(monday.getDate() - (now.getDay()+6)%7);
+  return state.history.filter(x => new Date(x.date) >= monday).length;
+}
+function renderMenu(){
+  dashboard();
+  $("mWeek").textContent = weekCount();
+  const st = weekStreak(); $("mStreak").textContent = st; $("mStreakL").textContent = plural(st,"неделя","недели","недель") + " подряд";
+  $("mTotal").textContent = state.history.length;
+
+  const prog = draft.w ? Object.values(draft.sets).reduce((a,s)=>a+s.filter(Boolean).length,0) : 0;
+  $("draftBar").innerHTML = draft.w && prog ? `<button class="card info" id="contBtn" style="width:100%;text-align:left"><div class="ic">▶</div><div><b>Продолжить: ${WORKOUTS[draft.w].name}</b><span>Отмечено подходов: ${prog}</span></div></button>` : "";
+  if ($("contBtn")) $("contBtn").onclick = () => openWorkout(draft.w, true);
+
+  const recent = recentMuscles(1);
+  const card = (w, wide) => { const W = WORKOUTS[w], warn = !W.extra && W.focus.some(m => recent.has(m));
+    return `<button class="card wcard ${wide?"wide":""} ${warn?"warn":""}" data-w="${w}"><span class="em">${W.emoji}</span>
+      <span class="txt" style="display:flex;flex-direction:column;gap:5px"><b>${W.name}</b><p>${W.desc}</p>
+      <span class="meta">${W.items.length} упр. · ${W.time}</span><span class="ago">${W.extra ? "" : agoText(lastDone(w))}</span></span></button>`; };
+  $("menuMain").innerHTML = MENU_MAIN.map(w => card(w)).join("");
+  $("menuExtra").innerHTML = MENU_EXTRA.map(w => card(w, true)).join("");
+}
+["menuMain","menuExtra"].forEach(id => $(id).addEventListener("click", e => { const b = e.target.closest("[data-w]"); if (b) openWorkout(b.dataset.w); }));
+
+function openWorkout(w, keep){
+ if(w!=='stretch'&&cycle().wait&&!keep)return toast("Ещё рано. Проверь время на главной.");
+ if(routine[w]&&!keep)configure(cycle().n);
+  const hasProg = draft.w && draft.w !== w && Object.values(draft.sets).some(a => a.some(Boolean));
+  const go = () => { if (draft.w !== w) { draft = emptyDraft(w); draft.week=cycle().n; saveDraft(); } showView("v-work"); renderWork(); window.scrollTo(0,0); };
+  if (hasProg && !keep) ask("Начать другую тренировку?", `Отметки в «${WORKOUTS[draft.w].name}» сбросятся.`, "Да, начать", go); else go();
+}
+$("backMenu").onclick = () => { showView("v-menu"); renderMenu(); window.scrollTo(0,0); };
+
+/* ================= ТРЕНИРОВКА ================= */
+function renderWork(){
+  const w = draft.w; if (!w) return; if(routine[w])configure(draft.week||cycle().n);
+  const W = WORKOUTS[w];
+  $("wTitle").textContent = W.emoji + " " + W.name;
+  $("wDesc").textContent = W.desc;
+  $("cooldown").textContent = W.cool;
+  $("warmCard").style.display = w === "stretch" ? "none" : "";
+  $("poolCard").style.display = W.extra ? "none" : "";
+  let total = 0, done = 0;
+  $("list").innerHTML = W.items.map((_, i) => {
+    const base = exObj(w, i), ex = activeOf(base), swapped = ex !== base;
+    const sets = draft.sets[ex.id] || [], last = state.weights[ex.id];
+    let kg = draft.kg[ex.id]; if (kg === undefined) kg = routine[w]?"":last && last.kg != null ? last.kg : "";
+    const n = sets.filter(Boolean).length; total += ex.sets; done += n;
+    const easy = !!draft.easy[ex.id];
+    const badge=routine[w]?'<div class="start">'+advice(ex.id,draft.week||cycle().n,ex.sets)+'</div>':'';
+    const startHint = ex.kg && (!last || last.kg == null) && ex.start ? `<div class="start">🎯 Новичку начать с: <b>${ex.start}</b></div>` : "";
+    return `<div class="card ex ${n===ex.sets?"done":""}" data-i="${i}">
+      <div class="ex-head">
+        ${ANIMS[ex.id] ? `<div class="ex-thumb" data-anim="${ex.id}"></div>` : `<div class="ex-mini">${miniMap(ex.prim, ex.sec)}</div>`}
+        <div class="ex-main">
+          <div class="ex-num">${String(i+1).padStart(2,"0")}${swapped ? ' · <span style="color:var(--warn)">замена</span>' : ""}</div>
+          <div class="ex-name">${ex.name}</div>
+          <div class="chips"><span class="chip a">${ex.plan}</span><span class="chip">${ex.eq}</span><span class="chip">${ex.prim.map(m=>MUSCLE_RU[m]).join(", ")}</span></div>
+        </div>
+      </div>
+      <button class="how" data-act="how"><i>▶</i> Как делать правильно</button>
+      ${badge}${startHint}
+      <div class="row">
+        ${ex.kg ? `<div class="weight"><button data-act="minus">−</button><input type="number" inputmode="decimal" step="0.5" min="0" value="${kg}" placeholder="—" data-act="kg"><small>кг</small><button data-act="plus">+</button></div>` : `<div class="nokg">${ex.eq === "Растяжка" ? "Без веса" : "Свой вес"}</div>`}
+        <div class="sets">${Array.from({length:ex.sets},(_,s)=>`<button class="set ${sets[s]?"on":""}" data-act="set" data-s="${s}">${ex.sets===1?"✓":s+1}</button>`).join("")}</div>
+        ${ex.kg && last && last.kg != null ? `<div class="last">В прошлый раз: ${last.kg} кг</div>` : ""}
+      </div>
+      ${w === "stretch" ? "" : `<div class="actions"><button class="pill ${easy?"on":""}" data-act="easy">${easy?"✓ Было легко":"Было легко?"}</button>${base.altObj ? `<button class="pill" data-act="swap">${swapped?"↩ Вернуть основное":"🔄 Занято? Замена"}</button>` : ""}</div>`}
+    </div>`;
+  }).join("");
+  document.querySelectorAll("#list [data-anim]").forEach((el, k) => mountAnim(el, el.dataset.anim, {mini:true, delay: k*250}));
+  const pct = total ? Math.round(done/total*100) : 0, C = 2*Math.PI*27;
+  $("ringFg").style.strokeDasharray = C; $("ringFg").style.strokeDashoffset = C*(1-pct/100);
+  $("ringTxt").textContent = pct + "%";
+  $("heroT").textContent = `${W.items.length} упражнений · ${W.time}`;
+  $("heroS").textContent = done ? `Сделано ${done} из ${total} подходов` : `${total} подходов · жми кружок после каждого`;
+}
+$("list").addEventListener("click", e => {
+  const btn = e.target.closest("[data-act]"); if (!btn) return;
+  const card = btn.closest(".ex"), i = +card.dataset.i, base = exObj(draft.w, i), ex = activeOf(base), id = ex.id, act = btn.dataset.act;
+  if (act === "how") return openExercise(ex);
+  if (act === "swap") {
+    const go = () => { draft.swap[base.id] = !draft.swap[base.id]; delete draft.sets[id]; saveDraft(); renderWork(); if (draft.swap[base.id]) toast("Замена: " + base.altObj.name); };
+    return (draft.sets[id]||[]).some(Boolean) ? ask("Заменить упражнение?", "Отмеченные подходы этого упражнения сбросятся.", "Да, заменить", go) : go();
+  }
+  if (act === "set") {
+    const arr = draft.sets[id] || Array(ex.sets).fill(false); const s = +btn.dataset.s; arr[s] = !arr[s]; draft.sets[id] = arr;
+    saveDraft(); renderWork();
+    if (arr[s] && draft.w !== "stretch") startTimer(arr.every(Boolean) ? "Упражнение готово, отдых" : "Отдых",routine[draft.w]?(i<3?120:90):null);
+    return;
+  }
+  if (act === "easy") { draft.easy[id] = !draft.easy[id]; saveDraft(); renderWork(); return; }
+  if (act === "plus" || act === "minus") {
+    const inp = card.querySelector("input"); let v = parseFloat(inp.value) || 0;
+    v = Math.max(0, v + (act === "plus" ? 1 : -1)); draft.kg[id] = v; saveDraft(); inp.value = v;
+  }
+});
+$("list").addEventListener("input", e => {
+  if (e.target.dataset.act !== "kg") return;
+  const i = +e.target.closest(".ex").dataset.i, id = activeOf(exObj(draft.w, i)).id;
+  const v = e.target.value === "" ? "" : parseFloat(e.target.value); draft.kg[id] = isNaN(v) ? "" : v; saveDraft();
+});
+
+$("finish").addEventListener("click", () => {
+  const W = WORKOUTS[draft.w], list = W.items.map((_, i) => activeOf(exObj(draft.w, i)));
+  const done = list.filter(ex => (draft.sets[ex.id]||[]).some(Boolean));
+  if (!done.length) return toast("Отметь хотя бы один подход");
+  const miss = list.length - done.length;
+  ask("Завершить тренировку?", miss ? `Сделано ${done.length} из ${list.length} упражнений. Всё равно сохранить?` : "Все упражнения сделаны, красавчик! Сохраняем?", "Да, сохранить", () => {
+    const entry = {date: new Date().toISOString(), w: draft.w, ex:{}};
+    done.forEach(ex => {
+      let kg = draft.kg[ex.id]; if (kg === undefined) kg = routine[draft.w]?null:state.weights[ex.id] ? state.weights[ex.id].kg : null; if (kg === "") kg = null;
+      const n = (draft.sets[ex.id]||[]).filter(Boolean).length, easy = !!draft.easy[ex.id];
+      entry.ex[ex.id] = {kg: ex.kg ? kg : null, sets: n, easy};
+      state.weights[ex.id] = {kg: ex.kg ? kg : null, easy};
+    });
+    state.history.push(entry); 
+    save(); draft = emptyDraft(null); saveDraft(); stopTimer();
+    showView("v-menu"); renderAll(); window.scrollTo(0,0);
+    toast(W.extra ? "Сохранено ✅" : "Тренировка сохранена 🔥 Отдохни");
+  });
+});
+
+/* ================= ТЕХНИКА ================= */
+function openExercise(ex){
+  $("xName").textContent = ex.name;
+  $("xChips").innerHTML = `<span class="chip a">${ex.plan}</span><span class="chip">${ex.eq}</span>${ex.kg && ex.start ? `<span class="chip">старт: ${ex.start}</span>` : ""}`;
+  $("xMap").innerHTML = bodyMap(ex.prim, ex.sec);
+  if (ANIMS[ex.id]) { $("xStage").style.display = ""; $("xCap").style.display = ""; $("xCap").dataset.txt = ""; mountAnim($("xStage"), ex.id, {caption: $("xCap")}); }
+  else { $("xStage").innerHTML = ""; $("xStage").style.display = "none"; $("xCap").style.display = "none"; }
+  const mus = `<b>Главные:</b> ${ex.prim.map(m=>MUSCLE_RU[m]).join(", ")}${ex.sec.length ? `. <b>Помогают:</b> ${ex.sec.map(m=>MUSCLE_RU[m]).join(", ")}` : ""}`;
+  $("xSteps").innerHTML = `<p class="sub" style="margin:0 0 12px;color:var(--text2)">${mus}</p>
+    <div class="step2"><div class="n">1</div><div><b>Исходное положение</b><p>${ex.pos}</p></div></div>
+    <div class="step2"><div class="n">2</div><div><b>Движение</b><p>${ex.move}</p></div></div>`;
+  $("xCues").innerHTML = ex.cues.map(c => `<li>${c}</li>`).join("");
+  $("xBad").innerHTML = ex.bad.map(c => `<li>${c}</li>`).join("");
+  $("xVideo").href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(ex.name + " техника выполнения");
+  $("exModal").classList.add("show");
+  $("exModal").querySelector(".sheet").scrollTop = 0;
+}
+$("xClose").onclick = () => { $("exModal").classList.remove("show"); $("xStage").innerHTML = ""; };
+$("exModal").addEventListener("click", e => { if (e.target.id === "exModal") { $("exModal").classList.remove("show"); $("xStage").innerHTML = ""; } });
+
+/* ================= ИСТОРИЯ ================= */
+let armed = null, calMonth = (d => new Date(d.getFullYear(), d.getMonth(), 1))(new Date());
+function renderHist(){
+  const h = state.history, now = new Date();
+  $("sTotal").textContent = h.length; $("sWeek").textContent = weekCount();
+  $("sMonth").textContent = h.filter(x => { const d = new Date(x.date); return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear(); }).length;
+  const st = weekStreak(); $("sStreak").textContent = st; $("sStreakL").textContent = plural(st,"неделя","недели","недель") + " подряд";
+  renderCal();
+  const best = {};
+  h.forEach(x => Object.entries(x.ex||{}).forEach(([id,v]) => { if (v.kg != null && (!best[id] || v.kg > best[id])) best[id] = v.kg; }));
+  const ids = Object.keys(best);
+  $("records").innerHTML = ids.length ? ids.map(id => `<div class="card recrow"><span>${exName(id)}</span><b>${best[id]} кг</b></div>`).join("")
+    : `<div class="empty">Здесь появятся твои лучшие веса по каждому упражнению.</div>`;
+  if (!h.length) { $("histList").innerHTML = `<div class="empty">Пока пусто. Заверши первую тренировку, и она появится здесь.</div>`; return; }
+  $("histList").innerHTML = h.map((x,i)=>({x,i})).reverse().map(({x,i}) => {
+    const ds = new Date(x.date).toLocaleDateString("ru-RU",{day:"numeric",month:"long",weekday:"short"});
+    const items = Object.entries(x.ex||{}).map(([id,v]) => `<li>${exName(id)}: ${v.kg!=null?v.kg+" кг · ":""}${v.sets} подх.${v.easy?" · легко":""}</li>`).join("");
+    return `<div class="card hist"><div class="hist-top"><b>${ds}</b><span class="w">${wInfo(x.w).name}</span></div><ul>${items}</ul>
+      <button class="del ${armed===i?"arm":""}" data-i="${i}">${armed===i?"Нажми ещё раз, чтобы удалить":"Удалить"}</button></div>`;
+  }).join("");
+}
+$("histList").addEventListener("click", e => {
+  const b = e.target.closest(".del"); if (!b) return; const i = +b.dataset.i;
+  if (armed === i) { state.history.splice(i,1); armed = null; save(); renderAll(); }
+  else { armed = i; renderHist(); setTimeout(() => { if (armed === i) { armed = null; renderHist(); } }, 4000); }
+});
+function renderCal(){
+  const y = calMonth.getFullYear(), m = calMonth.getMonth();
+  $("calTitle").textContent = calMonth.toLocaleDateString("ru-RU",{month:"long",year:"numeric"}).replace(" г.","");
+  const key = d => d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate(), byDay = {};
+  state.history.forEach(x => { const k = key(new Date(x.date)); (byDay[k] = byDay[k] || []).push(wInfo(x.w).letter); });
+  const off = (new Date(y,m,1).getDay()+6)%7, days = new Date(y,m+1,0).getDate(), today = new Date(), tk = key(today);
+  let html = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(d => `<div class="dn">${d}</div>`).join("") + "<div></div>".repeat(off), cnt = 0;
+  for (let d = 1; d <= days; d++) { const dt = new Date(y,m,d), k = key(dt), w = byDay[k]; if (w) cnt += w.length;
+    html += `<div class="d ${w?"hit":""} ${k===tk?"today":""} ${dt>today?"future":""}">${d}${w?`<small>${[...new Set(w)].join("")}</small>`:""}</div>`; }
+  $("calGrid").innerHTML = html;
+  $("calFoot").textContent = "Р — руки, Н — ноги, Г — грудь, С — спина, 1/2 — всё тело" + (cnt ? ` · ${cnt} за месяц` : "");
+}
+$("calPrev").onclick = () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth()-1, 1); renderCal(); };
+$("calNext").onclick = () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth()+1, 1); renderCal(); };
+
+/* ================= ТАЙМЕР ================= */
+let tLeft = 0, tInt = null;
+const fmt = s => (s<0?"+":"") + Math.floor(Math.abs(s)/60) + ":" + String(Math.abs(s)%60).padStart(2,"0");
+function startTimer(label,seconds){
+  tLeft = seconds||state.rest; $("tLbl").textContent = label; $("timer").classList.add("show"); $("timer").classList.remove("over"); $("tVal").textContent = fmt(tLeft);
+  clearInterval(tInt);
+  tInt = setInterval(() => { tLeft--; $("tVal").textContent = fmt(tLeft);
+    if (tLeft === 0) { $("timer").classList.add("over"); $("tLbl").textContent = "Погнали, следующий подход!"; try { navigator.vibrate && navigator.vibrate(300); } catch(e){} }
+    if (tLeft < -120) stopTimer(); }, 1000);
+}
+function stopTimer(){ clearInterval(tInt); $("timer").classList.remove("show"); }
+$("tStop").onclick = stopTimer;
+$("tPlus").onclick = () => { tLeft += 30; $("tVal").textContent = fmt(tLeft); if (tLeft > 0) $("timer").classList.remove("over"); };
+function renderRest(){ document.querySelectorAll("#restSeg button").forEach(b => b.classList.toggle("on", +b.dataset.s === state.rest)); }
+$("restSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.rest = +b.dataset.s; renderRest(); save(); });
+
+/* ================= ТЕМА ================= */
+const mq = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
+let themePref = (() => { try { return localStorage.getItem(THEME_KEY) || "auto"; } catch(e){ return "auto"; } })();
+function applyTheme(){
+  const t = themePref === "auto" ? (mq && mq.matches ? "light" : "dark") : themePref;
+  document.documentElement.setAttribute("data-theme", t);
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t === "light" ? "#F4F3F1" : "#0E0F12";
+  $("themeBtn").textContent = t === "light" ? "☀️" : "🌙";
+  document.querySelectorAll("#themeSeg button").forEach(b => b.classList.toggle("on", b.dataset.t === themePref));
+}
+function setTheme(t){ themePref = t; try { localStorage.setItem(THEME_KEY, t); } catch(e){} applyTheme(); }
+$("themeBtn").onclick = () => { const cur = document.documentElement.getAttribute("data-theme"); setTheme(cur === "light" ? "dark" : "light"); };
+$("themeSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTheme(b.dataset.t); });
+if (mq) { const f = () => { if (themePref === "auto") applyTheme(); }; mq.addEventListener ? mq.addEventListener("change", f) : mq.addListener(f); }
+
+/* ================= КОПИЯ ================= */
+$("backupBtn").onclick = async () => {
+  const data = JSON.stringify({app:"zal", version:3, savedAt:new Date().toISOString(), state}, null, 1);
+  const name = "zal-backup-" + new Date().toISOString().slice(0,10) + ".json";
+  try { const file = new File([data], name, {type:"application/json"});
+    if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:"Копия «Зал»"}); return; }
+  } catch(e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], {type:"application/json"})); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); toast("Копия сохранена");
+};
+$("restoreBtn").onclick = () => $("restoreFile").click();
+$("restoreFile").onchange = e => {
+  const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+  r.onload = () => { try { const o = JSON.parse(r.result), st = o && o.state ? o.state : o; if (!st || !Array.isArray(st.history)) throw 0;
+      ask("Восстановить копию?", `В копии ${st.history.length} тренировок. Текущие данные заменятся.`, "Да, восстановить", () => { state = normalize(st); save(); renderAll(); toast("Данные восстановлены ✅"); });
+    } catch(err) { toast("Это не файл копии «Зал»"); } };
+  r.readAsText(f); e.target.value = "";
+};
+
+/* ================= ПРОЧЕЕ ================= */
+function showView(v){ if(v==="v-progress")progress();
+  document.querySelectorAll(".view").forEach(el => el.classList.toggle("on", el.id === v));
+  const tab = v === "v-work" ? "v-menu" : v;
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === tab));
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  const v = b.dataset.v;
+  if (v === "v-menu" && draft.w && Object.values(draft.sets).some(a => a.some(Boolean))) { showView("v-work"); renderWork(); }
+  else { showView(v); if (v === "v-menu") renderMenu(); }
+  window.scrollTo(0,0);
+}));
+let okFn = null;
+function ask(t, text, okText, fn){ $("mTitle").textContent = t; $("mText").textContent = text; $("mOk").textContent = okText; okFn = fn; $("modal").classList.add("show"); }
+$("mCancel").onclick = () => $("modal").classList.remove("show");
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") $("modal").classList.remove("show"); });
+$("mOk").onclick = () => { $("modal").classList.remove("show"); if (okFn) okFn(); };
+let toastT; function toast(t){ $("toast").textContent = t; $("toast").classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => $("toast").classList.remove("show"), 2600); }
+const openGuide = () => $("guide").classList.add("show");
+$("openGuide").onclick = openGuide;
+const closeGuide = () => { $("guide").classList.remove("show"); lsSet(LS_GUIDE, true); };
+$("gClose").onclick = closeGuide;
+$("guide").addEventListener("click", e => { if (e.target.id === "guide") closeGuide(); });
+
+const TIPS = ["Верхняя граница во всех подходах и ещё 3 повтора в запасе? Только тогда отмечай «Легко».","Попроси инструктора проверить первую серию. Если теряешь технику, остановись и снизь вес."];
+$("tipTxt").textContent = TIPS[Math.floor(Date.now()/DAY) % TIPS.length];
+
+if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch(e){} }
+if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+function renderAll(){ renderMenu(); renderHist(); renderRest(); if (draft.w && $("v-work").classList.contains("on")) renderWork(); }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('v-menu').classList.contains('on'))renderMenu()});
+applyTheme();
+renderAll();
+if (draft.w && Object.values(draft.sets).some(a => a.some(Boolean))) { showView("v-work"); renderWork(); }
+if (!lsGet(LS_GUIDE)) openGuide();
+</script>
+</body></html>
