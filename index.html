@@ -305,7 +305,7 @@ nav svg{width:22px;height:22px;padding:0;border-radius:0}
 .rec .launch{margin-top:30px}
 #recWhy{margin-bottom:14px!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style><!--Inter
+.slot{display:grid;grid-template-columns:58px 1fr;padding:10px 0;font-size:14px;line-height:1.45;border-bottom:1px solid var(--stroke)}.slot strong{color:var(--accent-text)}#clockPlan{margin-top:14px}</style><!--Inter
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -414,7 +414,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div id="draftBar"></div>
     <button class="rec" id="recBtn"></button>
     <p class="sub" id="recWhy" style="margin:4px 2px 0"></p>
-<div class="course card"><div class="flexline"><div id="weekLbl"></div><b id="pct"></b></div><div class="track"><div id="meter"></div></div><div class="strip">
+<details class="panel card"><summary>Расписание по минутам</summary><div><select id="timeWeek" aria-label="Неделя курса"></select><div id="clockPlan"></div></div></details><div class="course card"><div class="flexline"><div id="weekLbl"></div><b id="pct"></b></div><div class="track"><div id="meter"></div></div><div class="strip">
       <div class="card"><b id="mWeek">0</b><span>за неделю</span></div>
       <div class="card"><b id="mStreak">0</b><span id="mStreakL">недель подряд</span></div>
       <div class="card"><b id="mTotal">0</b><span>всего занятий</span></div>
@@ -442,7 +442,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
     <div class="note"><span>💬</span><span id="tipTxt"></span></div>
     <div class="card info" id="warmCard"><div class="ic">🔥</div><div><b>Разминка 7 минут</b><span>5 минут дорожка или велик, потом покрути суставами. Попроси тренера проверить настройки. Сделай лёгкие пробные повторы без отметки. Выдыхай на усилии, без рывков.</span></div></div>
-    <div id="list"></div>
+    <details class="card panel" id="sessionTiming"><summary>План по минутам</summary><div id="sessionClock"></div></details><div id="list"></div>
     <div class="card info"><div class="ic">🧘</div><div><b>Заминка 5 минут</b><span id="cooldown"></span></div></div>
     <button class="finish" id="finish">Завершить тренировку</button>
     <div class="card info" id="poolCard"><div class="ic">🏊</div><div><b>Потом бассейн</b><span>Плавай спокойно до 20–40 минут, если остались силы. Устал — пропусти бассейн.</span></div></div>
@@ -1338,16 +1338,26 @@ const initPlan=()=>{
  EX[id].start=id==='squat'?'без гантели':id==='rdl'?'без веса с тренером':EX[id].eq.includes('Гантел')?'1 кг в каждой руке':id==='legpress'?'минимум с инструктором, без добавочных дисков':'минимальная нагрузка';
  }
 };
+function timing(n){
+ const first=n===1,deload=n%4===0;
+ const main=deload?25:n<=3?40:50,setup=first?15:5,walk=first?15:deload?10:0;
+ const minutes=10+setup+main+walk+10;
+ return {minutes,label:'≈ '+minutes+' мин',parts:[[10,'Разминка · дорожка и движения без веса'],[setup,'Настройка тренажёров с инструктором'],[main,deload?'Лёгкая техника · 7 подходов':'7 упражнений · '+(n<=3?14:17)+' подходов'],[walk,'Спокойная ходьба по желанию'],[10,'Заминка и запись результатов']].filter(a=>a[0])};
+}
+function timeline(n){
+ const t=timing(n);let end=0;
+ return '<b>Неделя '+n+' · зал '+t.label+'</b>'+t.parts.map(([m,title])=>{let start=end;end+=m;return '<div class="slot"><strong>'+start+'–'+end+'</strong><span>'+title+'</span></div>'}).join('')+'<p class="sub">Время в минутах. В силовой блок входят отдых и переходы. Если техника ухудшается, закончи раньше. Не добавляй подходы ради времени.</p><b>С бассейном · '+(t.minutes+20)+'–'+(t.minutes+(n===1?30:40))+' мин</b><p class="sub">Плавай спокойно, только если есть силы. Если устал, пропусти бассейн.</p>';
+}
 function dose(n,i){
  const light=n%4===0, big=i<3;
- const sets=light?1:n===1?1:n>=5&&big?3:2;
+ const sets=light?1:n>=5&&big?3:2;
  const reps=light?'10':n>=9&&big?'8–10':n<=4?'10–12':big?'10–12':'10–15';
  return [sets,sets+' × '+reps+' · '+(big?120:90)+' с'];
 }
 function configure(n){
  for(const [w,arr] of Object.entries(routine)){
  const letter=w==='pa'?'А':'Б';
- WORKOUTS[w]={name:'Всё тело · '+letter,letter,emoji:letter,time:n%4===0||n===1?'30–45 мин':'45–70 мин',focus:['biceps','triceps','quads','chest','lats'],desc:'Неделя '+n+' · '+(n%4===0?'Разгрузка. Снизь вес на 10–20% или оставь минимум.':'Оставляй 2–3 повтора в запасе.')+' Паллоф — повторы на каждую сторону. Гантели записывай за одну.',cool:'Спокойно походи и восстанови дыхание.',items:arr.map((id,i)=>[id,...dose(n,i)])};
+ WORKOUTS[w]={name:'Всё тело · '+letter,letter,emoji:letter,time:timing(n).label,focus:['biceps','triceps','quads','chest','lats'],desc:'Неделя '+n+' · '+(n%4===0?'Разгрузка. Снизь вес на 10–20% или оставь минимум.':'Оставляй 2–3 повтора в запасе.')+' Паллоф — повторы на каждую сторону. Гантели записывай за одну.',cool:'Спокойно походи и восстанови дыхание.',items:arr.map((id,i)=>[id,...dose(n,i)])};
  }
 }
 function cycle(){
@@ -1365,6 +1375,9 @@ function cycle(){
 function dashboard(){
  const {day,n,next,wait,until,counts}=cycle();
  configure(n);
+ const tw=$('timeWeek');
+ tw.replaceChildren(...Array.from({length:12},(_,i)=>new Option('Неделя '+(i+1)+' · '+timing(i+1).label+(i%4===3?' · разгрузка':''),i+1)));
+ tw.value=n;tw.onchange=()=>$('clockPlan').innerHTML=timeline(+tw.value);tw.onchange();
  $('day').textContent=day>84?'Курс завершён':day?'День '+day+' из 84':'12 недель силы';
  $('weekLbl').textContent='Неделя '+n+' / 12 · Этап '+Math.ceil(n/4)+' · '+titles[Math.floor((n-1)/4)]+(n%4===0?' · РАЗГРУЗКА':'');
  $('meter').style.width=Math.min(100,100*day/84)+'%';
@@ -1380,12 +1393,13 @@ function dashboard(){
  openWorkout(c.next);
  };
  $('check').innerHTML='<svg aria-hidden="true" class="symbol" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>'+(day&&day<=84&&!state.checks?.[n]?'Чек-ин недели':'Замеры и достижения');
- $('overview').innerHTML=Array.from({length:12},(_,i)=>'<p class="'+(n===i+1?'current':'')+'">'+(i+1)+' · '+((i+1)%4?'':'Разгрузка · ')+dose(i+1,0)[1]+' / '+dose(i+1,4)[1]+'</p>').join('');
+ $('overview').innerHTML=Array.from({length:12},(_,i)=>'<p class="'+(n===i+1?'current':'')+'">'+(i+1)+' · '+timing(i+1).label+'<br>'+((i+1)%4?'':'Разгрузка · ')+dose(i+1,0)[1]+' / '+dose(i+1,4)[1]+'</p>').join('');
  $('preview').innerHTML=Object.entries(routine).map(([w,ids])=>'<h3>'+WORKOUTS[w].name+'</h3>'+ids.map((id,i)=>'<button onclick="openExercise(exObj(\''+w+'\','+i+'))">'+EX[id].name+' ›</button>').join('')).join('');
 }
 function advice(id,n,sets){
  const rows=state.history.filter(h=>routine[h.w]&&h.ex[id]?.kg>0&&Date.parse(h.date)>=Date.parse(state.begin));
  const last=rows.at(-1);
+ if(n===1)return 'Первая неделя · 2 лёгких подхода без прибавки веса. Если устаёшь, хватит одного.';
  if(!last)return 'Пробный подход с минимальной нагрузкой. Проверь настройку с тренером.';
  const kg=+last.ex[id].kg;
  if(daysAgo(last.date)>7)return 'Был перерыв. Начни легче прошлых '+kg+' кг, с инструктором.';
@@ -1394,7 +1408,7 @@ function advice(id,n,sets){
  const phase=h=>Math.floor((daysAgo(state.begin)-daysAgo(h.date))/7)+1;
  const up=same.length===2&&same.every(h=>phase(h)>=n-n%4+1&&h.ex[id].easy&&h.ex[id].sets>=sets&&+h.ex[id].kg===kg)&&daysAgo(last.date)<=7;
  const step=kg>=20?2:kg>=10?1:0;
- if(up&&step&&state.checks?.[n]?.mood!=='Устал'&&state.checks?.[n]?.mood!=='Плохо')return 'С тренером попробуй '+(kg+step)+' кг. Если шаг больше или техника хуже, оставь '+kg+'.';
+ if(n>1&&up&&step&&state.checks?.[n]?.mood!=='Устал'&&state.checks?.[n]?.mood!=='Плохо')return 'С тренером попробуй '+(kg+step)+' кг. Если шаг больше или техника хуже, оставь '+kg+'.';
  return 'Ориентир '+kg+' кг, если техника уверенная. '+(up?'Нужен шаг до 10% с тренером.':'Добавляй по повтору до верхней границы.');
 }
 function graph(label,points,unit){
@@ -1525,6 +1539,12 @@ function renderWork(){
   const W = WORKOUTS[w];
   $("wTitle").textContent = routine[w] ? W.name : W.emoji + " " + W.name;
   $("wDesc").textContent = W.desc;
+  const wk=draft.week||cycle().n;
+  $('sessionTiming').hidden=!routine[w];
+  $('sessionClock').innerHTML=routine[w]?timeline(wk):'';
+  $('warmCard').querySelector('b').textContent=routine[w]?'Разминка 10 минут':'Разминка 7 минут';
+  $('cooldown').previousElementSibling.textContent=routine[w]?'Заминка и запись · 10 минут':'Заминка 5 минут';
+  $('poolCard').querySelector('span').textContent='Если остались силы, плавай спокойно '+(routine[w]&&wk===1?'20–30':'20–40')+' минут. Устал — пропусти бассейн.';
   $("cooldown").textContent = W.cool;
   $("warmCard").style.display = w === "stretch" ? "none" : "";
   $("poolCard").style.display = W.extra ? "none" : "";
