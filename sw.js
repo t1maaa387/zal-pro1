@@ -1,11 +1,11 @@
-const CACHE='zal-v6', assets=['./','./index.html','./manifest.webmanifest','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const CACHE='zal-v7', assets=['./','./index.html','./manifest.webmanifest','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
  await c.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const key of await caches.keys()) if(/^zal-v[1-5]$/.test(key)) await caches.delete(key);
+ for(const key of await caches.keys()) if(/^zal-v[1-6]$/.test(key)) await caches.delete(key);
  await self.clients.claim();
 })()));
 self.addEventListener('fetch',e=>{
